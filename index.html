@@ -24,6 +24,7 @@
             user-select: none;
             -webkit-user-select: none;
             overflow: hidden;
+            background-color: #e8f4fd;
         }
         ::-webkit-scrollbar {
             width: 4px;
@@ -140,6 +141,11 @@
             overflow: hidden;
             position: relative;
             transition: all 0.3s ease;
+            opacity: 0;
+        }
+        .app-container.loaded {
+            opacity: 1;
+            transition: opacity 0.6s ease;
         }
         @media (max-width: 520px) {
             .app-container {
@@ -699,15 +705,90 @@
             transition: all 0.3s ease;
             opacity: var(--bubble-opacity, 1);
             cursor: default;
+            color: #000000;
         }
+        /* 默认气泡样式（fallback） */
         .message-wrapper.self .message-bubble {
             background: #7c9bcf;
-            color: #ffffff;
+            color: #000000;
             border-bottom-right-radius: 4px;
         }
         .message-wrapper.other .message-bubble {
             background: #ffffff;
-            color: #1a1a2e;
+            color: #000000;
+            border-bottom-left-radius: 4px;
+        }
+        /* 新增6种气泡样式 — 基于色卡 */
+        .bubble-summer .message-wrapper.self .message-bubble {
+            background: #edbba2;
+            color: #000000;
+            border: 2px solid #9db0c9;
+            border-bottom-right-radius: 4px;
+        }
+        .bubble-summer .message-wrapper.other .message-bubble {
+            background: #c6e2ec;
+            color: #000000;
+            border: 2px solid #ecaac;
+            border-bottom-left-radius: 4px;
+        }
+        .bubble-zhuang .message-wrapper.self .message-bubble {
+            background: #ecbeb7;
+            color: #000000;
+            border: 2px solid #f9ecd1;
+            border-bottom-right-radius: 4px;
+        }
+        .bubble-zhuang .message-wrapper.other .message-bubble {
+            background: #bdb7df;
+            color: #000000;
+            border: 2px solid #c5cfed;
+            border-bottom-left-radius: 4px;
+        }
+        .bubble-winter .message-wrapper.self .message-bubble {
+            background: #c0c2db;
+            color: #000000;
+            border: 2px solid #dbe6e8;
+            border-bottom-right-radius: 4px;
+        }
+        .bubble-winter .message-wrapper.other .message-bubble {
+            background: #ebebeb;
+            color: #000000;
+            border: 2px solid #aed3dc;
+            border-bottom-left-radius: 4px;
+        }
+        .bubble-sea .message-wrapper.self .message-bubble {
+            background: #8ba3c8;
+            color: #000000;
+            border: 2px solid #e2dbdf;
+            border-bottom-right-radius: 4px;
+        }
+        .bubble-sea .message-wrapper.other .message-bubble {
+            background: #f8bfd0;
+            color: #000000;
+            border: 2px solid #dfefdf;
+            border-bottom-left-radius: 4px;
+        }
+        .bubble-green .message-wrapper.self .message-bubble {
+            background: #b2c6b7;
+            color: #000000;
+            border: 2px solid #d6dfd9;
+            border-bottom-right-radius: 4px;
+        }
+        .bubble-green .message-wrapper.other .message-bubble {
+            background: #d3debd;
+            color: #000000;
+            border: 2px solid #6d9178;
+            border-bottom-left-radius: 4px;
+        }
+        .bubble-dream .message-wrapper.self .message-bubble {
+            background: #a8d9d0;
+            color: #000000;
+            border: 2px solid #eba7a0;
+            border-bottom-right-radius: 4px;
+        }
+        .bubble-dream .message-wrapper.other .message-bubble {
+            background: #f6e8e0;
+            color: #000000;
+            border: 2px solid #e2a9b8;
             border-bottom-left-radius: 4px;
         }
         .message-bubble img.msg-emoji {
@@ -2480,170 +2561,339 @@
         .modal-panel .modal-header .close-modal:hover {
             background: rgba(0, 0, 0, 0.04);
         }
-        .modal-panel .style-group {
-            margin-bottom: 16px;
+
+        /* --- 个性化网格布局 --- */
+        .style-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px 12px;
         }
-        .modal-panel .style-group label {
-            display: block;
-            font-size: 13px;
+        .style-grid .style-item {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .style-grid .style-item label {
+            font-size: 12px;
             font-weight: 500;
             color: #6b6b7a;
-            margin-bottom: 6px;
             letter-spacing: 0.3px;
+            margin-bottom: 2px;
         }
-        .modal-panel .style-options {
+        .style-grid .style-item .style-options {
             display: flex;
-            gap: 6px;
             flex-wrap: wrap;
+            gap: 4px;
         }
-        .modal-panel .style-options .opt {
-            padding: 5px 14px;
-            border-radius: 20px;
+        .style-grid .style-item .style-options .opt {
+            padding: 4px 10px;
+            border-radius: 14px;
             border: 1.5px solid #e8ecf1;
             background: transparent;
             color: #6b6b7a;
-            font-size: 13px;
+            font-size: 12px;
             cursor: pointer;
             transition: all 0.2s ease;
             font-family: inherit;
+            flex: 1 0 auto;
+            text-align: center;
+            min-width: 36px;
         }
-        .modal-panel .style-options .opt:hover {
+        .style-grid .style-item .style-options .opt:hover {
             border-color: #7c9bcf;
             color: #1a1a2e;
         }
-        .modal-panel .style-options .opt.active {
+        .style-grid .style-item .style-options .opt.active {
             border-color: #7c9bcf;
             background: #7c9bcf;
             color: #fff;
         }
-        .modal-panel .style-slider {
+        .style-grid .style-item .desc {
+            font-size: 11px;
+            color: #6b6b7a;
+            opacity: 0.6;
+        }
+        .style-grid .style-item .style-slider {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 8px;
         }
-        .modal-panel .style-slider input[type="range"] {
+        .style-grid .style-item .style-slider input[type="range"] {
             flex: 1;
             -webkit-appearance: none;
             appearance: none;
-            height: 4px;
+            height: 3px;
             background: #e4e6eb;
             border-radius: 2px;
             outline: none;
             transition: background 0.2s;
         }
-        .modal-panel .style-slider input[type="range"]::-webkit-slider-thumb {
+        .style-grid .style-item .style-slider input[type="range"]::-webkit-slider-thumb {
             -webkit-appearance: none;
             appearance: none;
-            width: 16px;
-            height: 16px;
+            width: 14px;
+            height: 14px;
             border-radius: 50%;
             background: #7c9bcf;
             cursor: pointer;
             border: 2px solid #fff;
             box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
         }
-        .modal-panel .style-slider .slider-value {
-            min-width: 36px;
+        .style-grid .style-item .style-slider .slider-value {
+            min-width: 32px;
             text-align: center;
-            font-size: 14px;
+            font-size: 13px;
             font-weight: 500;
             color: #1a1a2e;
         }
-        .modal-panel .font-options {
+        .style-grid .style-item .font-options {
             display: flex;
-            gap: 8px;
             flex-wrap: wrap;
+            gap: 4px;
         }
-        .modal-panel .font-options .font-opt {
-            padding: 6px 16px;
-            border-radius: 20px;
+        .style-grid .style-item .font-options .font-opt {
+            padding: 4px 8px;
+            border-radius: 14px;
             border: 1.5px solid #e8ecf1;
             background: transparent;
             color: #6b6b7a;
-            font-size: 14px;
+            font-size: 12px;
             cursor: pointer;
             transition: all 0.2s ease;
             font-family: inherit;
             text-align: center;
-            min-width: 60px;
+            flex: 1 0 auto;
+            min-width: 44px;
         }
-        .modal-panel .font-options .font-opt:hover {
+        .style-grid .style-item .font-options .font-opt:hover {
             border-color: #7c9bcf;
             color: #1a1a2e;
         }
-        .modal-panel .font-options .font-opt.active {
+        .style-grid .style-item .font-options .font-opt.active {
             border-color: #7c9bcf;
             background: #7c9bcf;
             color: #fff;
         }
-        .modal-panel .font-options .font-opt .font-preview {
-            font-size: 16px;
+        .style-grid .style-item .font-options .font-opt .font-preview {
+            font-size: 14px;
             display: block;
-            margin-bottom: 2px;
         }
 
-        /* ===== 音乐播放器（保留） ===== */
+        @media (max-width: 400px) {
+            .style-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* =========================================================
+           ===== 音乐播放器（全新设计 - 紧凑卡片式） =====
+           ========================================================= */
         .music-floating-window {
             position: fixed;
             z-index: 250;
-            width: 360px;
-            max-width: 88vw;
-            background: rgba(255, 255, 255, 0.94);
-            backdrop-filter: blur(28px);
-            border-radius: 32px;
-            box-shadow: 0 16px 56px rgba(0, 0, 0, 0.25);
-            padding: 18px 22px 22px;
+            width: 320px;
+            max-width: 92vw;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 20px;
+            box-shadow: 0 12px 48px rgba(0, 0, 0, 0.15);
+            padding: 14px 18px 16px;
             display: none;
             touch-action: none;
             cursor: grab;
-            transition: box-shadow 0.3s ease, opacity 0.25s ease, width 0.3s ease, height 0.3s ease, border-radius 0.3s ease;
-            border: 1px solid rgba(255, 255, 255, 0.4);
+            transition: box-shadow 0.3s ease, opacity 0.25s ease, width 0.3s ease, border-radius 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.3);
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
+            /* 默认主窗口样式 */
+            width: 320px;
+            padding: 14px 18px 16px;
         }
         .music-floating-window.dragging {
             cursor: grabbing;
-            box-shadow: 0 24px 72px rgba(0, 0, 0, 0.35);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
             transition: none;
         }
         .music-floating-window.visible {
             display: block;
         }
-        .music-floating-window.dark {
-            background: rgba(26, 31, 43, 0.94);
-            border-color: rgba(212, 175, 55, 0.2);
+        /* 迷你模式 — 真正的迷你 */
+        .music-floating-window.mini {
+            width: 160px !important;
+            padding: 10px 12px 12px !important;
+            border-radius: 16px !important;
+            cursor: grab;
         }
-        .music-floating-window.dark .song-title,
-        .music-floating-window.dark .ctrl-btn,
-        .music-floating-window.dark .window-header .close-window-btn,
-        .music-floating-window.dark .mini-tools .tool-btn,
-        .music-floating-window.dark .playlist-item {
+        /* 迷你模式下隐藏不必要的元素 */
+        .music-floating-window.mini .window-header .drag-handle {
+            display: none;
+        }
+        .music-floating-window.mini .window-header .window-controls button:not(#toggleMiniBtn) {
+            display: none;
+        }
+        .music-floating-window.mini .window-header .window-controls #toggleMiniBtn {
+            font-size: 14px;
+            width: 24px;
+            height: 24px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .music-floating-window.mini .player-top .song-title {
+            font-size: 12px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 100%;
+        }
+        .music-floating-window.mini .player-top .song-artist {
+            display: none;
+        }
+        .music-floating-window.mini .player-mid .progress-area {
+            display: none;
+        }
+        .music-floating-window.mini .player-bottom .ctrl-left,
+        .music-floating-window.mini .player-bottom .ctrl-right {
+            display: none;
+        }
+        .music-floating-window.mini .player-bottom .ctrl-center {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            justify-content: center;
+            width: 100%;
+        }
+        .music-floating-window.mini .player-bottom .ctrl-center .ctrl-btn {
+            width: 32px;
+            height: 32px;
+            font-size: 16px;
+        }
+        .music-floating-window.mini .player-bottom .ctrl-center .ctrl-btn.play-btn {
+            width: 40px;
+            height: 40px;
+            font-size: 20px;
+        }
+        .music-floating-window.mini .player-bottom .ctrl-center .ctrl-btn:not(.play-btn):not(.action-btn) {
+            display: none;
+        }
+        .music-floating-window.mini .player-bottom .ctrl-center .ctrl-btn.action-btn {
+            display: none;
+        }
+        .music-floating-window.mini .disc-area {
+            width: 56px !important;
+            height: 56px !important;
+        }
+        .music-floating-window.mini .player-mid {
+            justify-content: center;
+            gap: 0;
+        }
+        .music-floating-window.mini .player-mid .disc-area {
+            margin: 0 auto;
+        }
+        .music-floating-window.mini .player-top {
+            margin-bottom: 4px;
+        }
+        .music-floating-window.mini .player-top .song-title {
+            text-align: center;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        .music-floating-window.mini .window-header {
+            margin-bottom: 2px;
+            justify-content: flex-end;
+        }
+        .music-floating-window.mini .window-header .window-controls {
+            gap: 2px;
+        }
+        .music-floating-window.mini .window-header .window-controls button {
+            font-size: 14px;
+            width: 24px;
+            height: 24px;
+            background: transparent;
+            border: none;
+            color: rgba(255,255,255,0.6);
+            cursor: pointer;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .music-floating-window.mini .window-header .window-controls button:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        /* 暗色适配 */
+        .theme-night .music-floating-window {
+            background: rgba(26, 31, 43, 0.95);
+            border-color: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 12px 48px rgba(0, 0, 0, 0.4);
+        }
+        .theme-night .music-floating-window .song-title {
             color: #e2e8f0;
         }
-        .music-floating-window.dark .song-artist,
-        .music-floating-window.dark .time-label {
+        .theme-night .music-floating-window .song-artist {
             color: #8f9bb3;
         }
-        .music-floating-window.dark .ctrl-btn.play-btn {
-            background: #5e81ac;
+        .theme-night .music-floating-window .time-label {
+            color: #8f9bb3;
+        }
+        .theme-night .music-floating-window .ctrl-btn {
+            color: #c0c8d8;
+        }
+        .theme-night .music-floating-window .ctrl-btn:hover {
+            background: rgba(255, 255, 255, 0.08);
+        }
+        .theme-night .music-floating-window .ctrl-btn.play-btn {
+            background: #4a6a8a;
             color: #fff;
         }
-        .music-floating-window.dark .ctrl-btn.play-btn:hover {
-            background: #4a6d94;
+        .theme-night .music-floating-window .ctrl-btn.play-btn:hover {
+            background: #5a7a9a;
         }
-        .music-floating-window.dark .progress-bar::-webkit-slider-thumb {
-            background: #d4af37;
-        }
-        .music-floating-window.dark .window-header .drag-handle {
+        .theme-night .music-floating-window .progress-row input[type="range"] {
             background: rgba(255, 255, 255, 0.15);
         }
+        .theme-night .music-floating-window .progress-row input[type="range"]::-webkit-slider-thumb {
+            background: #7c9bcf;
+            border-color: #1a1a2e;
+        }
+        .theme-night .music-floating-window .window-controls button {
+            color: #8f9bb3;
+        }
+        .theme-night .music-floating-window .window-controls button:hover {
+            color: #e2e8f0;
+        }
+        .theme-night .music-floating-window .mini-tools .tool-btn {
+            color: #8f9bb3;
+            background: rgba(255, 255, 255, 0.06);
+        }
+        .theme-night .music-floating-window .mini-tools .tool-btn:hover {
+            background: rgba(255, 255, 255, 0.12);
+            color: #e2e8f0;
+        }
+        .theme-night .music-floating-window .playlist-item {
+            color: #c0c8d8;
+        }
+        .theme-night .music-floating-window .playlist-item:hover {
+            background: rgba(255, 255, 255, 0.06);
+        }
+        .theme-night .music-floating-window .playlist-item.active {
+            background: rgba(124, 155, 207, 0.15);
+            color: #e2e8f0;
+        }
+
         .window-header {
             display: flex;
             justify-content: flex-end;
             align-items: center;
-            margin-bottom: 4px;
-            padding-bottom: 2px;
+            margin-bottom: 6px;
             position: relative;
         }
         .window-header .drag-handle {
@@ -2651,56 +2901,101 @@
             left: 50%;
             top: 50%;
             transform: translate(-50%, -50%);
-            width: 44px;
-            height: 4px;
-            border-radius: 2px;
-            background: rgba(0, 0, 0, 0.1);
+            width: 40px;
+            height: 3px;
+            border-radius: 4px;
+            background: rgba(0, 0, 0, 0.08);
             pointer-events: none;
+        }
+        .theme-night .window-header .drag-handle {
+            background: rgba(255, 255, 255, 0.12);
         }
         .window-header .window-controls {
             display: flex;
-            gap: 4px;
+            gap: 2px;
         }
         .window-header .window-controls button {
             background: transparent;
             border: none;
-            font-size: 18px;
-            color: #6b6b7a;
+            font-size: 16px;
+            color: #8e8e9a;
             cursor: pointer;
-            width: 30px;
-            height: 30px;
+            width: 28px;
+            height: 28px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: background 0.2s;
+            transition: background 0.2s, color 0.2s;
         }
+        .window-header .window-controls button:hover {
+            background: rgba(0, 0, 0, 0.04);
+            color: #1a1a2e;
+        }
+        .theme-night .window-header .window-controls button:hover {
+            background: rgba(255, 255, 255, 0.06);
+            color: #fff;
+        }
+
+        /* 播放器主体 - 仿设计图布局 */
         .player-content {
             display: flex;
             flex-direction: column;
+            gap: 4px;
+        }
+
+        /* 顶部：歌名 + 艺术家 */
+        .player-top {
+            display: flex;
+            flex-direction: column;
             align-items: center;
-            gap: 6px;
-            transition: opacity 0.3s ease;
+            padding: 0 4px;
+        }
+        .song-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1a1a2e;
+            letter-spacing: -0.2px;
+            text-align: center;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 100%;
+            line-height: 1.3;
+        }
+        .song-artist {
+            font-size: 13px;
+            color: #6b6b7a;
+            text-align: center;
+            font-weight: 400;
+            margin-top: -1px;
+        }
+
+        /* 中间行：封面 + 进度条 */
+        .player-mid {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 4px 0;
         }
         .disc-area {
             position: relative;
-            width: 150px;
-            height: 150px;
+            width: 64px;
+            height: 64px;
             flex-shrink: 0;
-            margin: 2px 0 6px;
         }
         .disc-record {
             width: 100%;
             height: 100%;
             border-radius: 50%;
             background: radial-gradient(circle at 30% 30%, #3a3a4a, #1a1a2e);
-            box-shadow: 0 6px 28px rgba(0, 0, 0, 0.25), inset 0 -4px 12px rgba(255, 255, 255, 0.06);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
             display: flex;
             align-items: center;
             justify-content: center;
             position: relative;
-            transition: transform 0.3s ease;
             overflow: hidden;
+            border: 2px solid rgba(255, 255, 255, 0.2);
         }
         .disc-record .cover-img {
             width: 100%;
@@ -2710,8 +3005,8 @@
             display: none;
         }
         .disc-record .cover-placeholder {
-            font-size: 48px;
-            color: rgba(255, 255, 255, 0.12);
+            font-size: 22px;
+            color: rgba(255, 255, 255, 0.2);
             pointer-events: none;
             position: absolute;
         }
@@ -2722,46 +3017,36 @@
             from { transform: rotate(0deg); }
             to { transform: rotate(360deg); }
         }
-        .song-title {
-            font-size: 22px;
-            font-weight: 700;
-            color: #1a1a2e;
-            letter-spacing: -0.3px;
-            text-align: center;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            max-width: 100%;
-            padding: 0 4px;
-            margin-top: 2px;
-        }
-        .song-artist {
-            font-size: 14px;
-            color: #6b6b7a;
-            text-align: center;
-            margin-top: -2px;
+
+        /* 进度条区域 */
+        .progress-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            min-width: 0;
         }
         .progress-row {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
             width: 100%;
-            margin: 4px 0 2px;
         }
         .progress-row .time-label {
-            font-size: 12px;
+            font-size: 11px;
             color: #6b6b7a;
-            min-width: 34px;
+            min-width: 28px;
             font-variant-numeric: tabular-nums;
             font-weight: 500;
+            opacity: 0.6;
         }
         .progress-row input[type="range"] {
             flex: 1;
             height: 3px;
             -webkit-appearance: none;
             appearance: none;
-            background: rgba(124, 155, 207, 0.25);
-            border-radius: 2px;
+            background: rgba(124, 155, 207, 0.2);
+            border-radius: 3px;
             outline: none;
             transition: background 0.2s;
             cursor: pointer;
@@ -2769,161 +3054,331 @@
         .progress-row input[type="range"]::-webkit-slider-thumb {
             -webkit-appearance: none;
             appearance: none;
-            width: 15px;
-            height: 15px;
+            width: 12px;
+            height: 12px;
             border-radius: 50%;
             background: #7c9bcf;
             cursor: pointer;
             border: 2px solid #fff;
-            box-shadow: 0 2px 10px rgba(124, 155, 207, 0.35);
+            box-shadow: 0 2px 8px rgba(124, 155, 207, 0.25);
+            transition: transform 0.15s;
         }
-        .ctrl-row {
+        .progress-row input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.1);
+        }
+        .progress-row input[type="range"]::-moz-range-thumb {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #7c9bcf;
+            cursor: pointer;
+            border: 2px solid #fff;
+            box-shadow: 0 2px 8px rgba(124, 155, 207, 0.25);
+        }
+
+        /* 底部控制行：导入 + 上一首 + 播放/暂停 + 下一首 + 列表 */
+        .player-bottom {
             display: flex;
-            justify-content: center;
             align-items: center;
-            gap: 18px;
-            margin: 2px 0 4px;
+            justify-content: space-between;
+            padding: 2px 0 0;
         }
-        .ctrl-row .ctrl-btn {
+        .ctrl-left {
+            display: flex;
+            align-items: center;
+            gap: 2px;
+        }
+        .ctrl-right {
+            display: flex;
+            align-items: center;
+            gap: 2px;
+        }
+        .ctrl-btn {
             background: transparent;
             border: none;
-            font-size: 24px;
+            font-size: 20px;
             color: #1a1a2e;
             cursor: pointer;
             transition: all 0.15s ease;
-            width: 42px;
-            height: 42px;
+            width: 36px;
+            height: 36px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
         }
-        .ctrl-row .ctrl-btn:hover {
+        .ctrl-btn:hover {
             background: rgba(124, 155, 207, 0.08);
+            color: #4a6a8a;
         }
-        .ctrl-row .ctrl-btn:active {
+        .ctrl-btn:active {
             transform: scale(0.88);
         }
-        .ctrl-row .ctrl-btn.play-btn {
-            width: 54px;
-            height: 54px;
+        .ctrl-btn.play-btn {
             background: #7c9bcf;
             color: white;
-            font-size: 28px;
-            box-shadow: 0 4px 18px rgba(124, 155, 207, 0.35);
+            font-size: 22px;
+            box-shadow: 0 2px 12px rgba(124, 155, 207, 0.25);
+            width: 44px;
+            height: 44px;
         }
-        .ctrl-row .ctrl-btn.play-btn:hover {
+        .ctrl-btn.play-btn:hover {
             background: #6a8ab8;
-            box-shadow: 0 6px 26px rgba(124, 155, 207, 0.45);
+            box-shadow: 0 4px 20px rgba(124, 155, 207, 0.35);
+            color: white;
         }
-        .mini-tools {
-            display: flex;
-            justify-content: center;
-            gap: 6px;
-            flex-wrap: wrap;
-            margin-top: 6px;
-            padding-top: 10px;
-            border-top: 1px solid rgba(0, 0, 0, 0.05);
-            width: 100%;
+        .ctrl-btn.play-btn:active {
+            transform: scale(0.88);
         }
-        .mini-tools .tool-btn {
+        .ctrl-btn.action-btn {
+            font-size: 18px;
+            width: 34px;
+            height: 34px;
+            color: #6b6b7a;
+        }
+        .ctrl-btn.action-btn:hover {
             background: rgba(0, 0, 0, 0.04);
-            border: none;
-            padding: 4px 14px;
-            border-radius: 16px;
-            font-size: 12px;
             color: #1a1a2e;
-            cursor: pointer;
-            transition: background 0.2s;
+        }
+        .theme-night .ctrl-btn.action-btn {
+            color: #8f9bb3;
+        }
+        .theme-night .ctrl-btn.action-btn:hover {
+            background: rgba(255, 255, 255, 0.06);
+            color: #e2e8f0;
+        }
+
+        /* 播放列表弹窗 */
+        .playlist-popup-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 350;
+            background: rgba(0, 0, 0, 0.35);
+            backdrop-filter: blur(4px);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
             display: flex;
             align-items: center;
-            gap: 4px;
+            justify-content: center;
         }
-        .mini-tools .tool-btn:hover {
-            background: rgba(0, 0, 0, 0.08);
+        .playlist-popup-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
         }
-        .mini-playlist {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.35s ease;
-            width: 100%;
-            margin-top: 2px;
-        }
-        .mini-playlist.open {
-            max-height: 170px;
+        .playlist-popup {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(24px);
+            border-radius: 20px;
+            width: 88%;
+            max-width: 360px;
+            max-height: 70vh;
+            padding: 20px 18px 24px;
+            transform: scale(0.92) translateY(12px);
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
             overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
         }
-        .mini-playlist .playlist-item {
+        .playlist-popup-overlay.active .playlist-popup {
+            transform: scale(1) translateY(0);
+        }
+        .playlist-popup .popup-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 5px 10px;
-            border-radius: 6px;
-            cursor: pointer;
-            transition: background 0.12s;
-            font-size: 13px;
+            margin-bottom: 12px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+        }
+        .playlist-popup .popup-header h4 {
+            font-size: 17px;
+            font-weight: 600;
             color: #1a1a2e;
         }
-        .mini-playlist .playlist-item:hover {
-            background: rgba(124, 155, 207, 0.08);
+        .playlist-popup .popup-header .popup-close {
+            background: transparent;
+            border: none;
+            font-size: 20px;
+            color: #6b6b7a;
+            cursor: pointer;
+            padding: 0 4px;
         }
-        .mini-playlist .playlist-item.active {
-            background: rgba(124, 155, 207, 0.15);
+        .playlist-popup .popup-list {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .playlist-popup .playlist-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.12s;
+            font-size: 14px;
+            color: #1a1a2e;
+        }
+        .playlist-popup .playlist-item:hover {
+            background: rgba(124, 155, 207, 0.06);
+        }
+        .playlist-popup .playlist-item.active {
+            background: rgba(124, 155, 207, 0.12);
             font-weight: 500;
         }
-        .mini-playlist .playlist-item .remove-btn {
+        .playlist-popup .playlist-item .remove-btn {
             background: none;
             border: none;
             color: #d08080;
             cursor: pointer;
             font-size: 14px;
             padding: 0 4px;
+            opacity: 0.5;
+            transition: opacity 0.2s;
         }
-        .mini-playlist .playlist-item .remove-btn:hover {
-            color: #b06060;
+        .playlist-popup .playlist-item .remove-btn:hover {
+            opacity: 1;
         }
-        .music-floating-window.mini {
-            width: 200px;
-            padding: 10px 14px 12px;
-            border-radius: 24px;
-            cursor: grab;
+        .playlist-popup .popup-empty {
+            text-align: center;
+            color: #6b6b7a;
+            opacity: 0.5;
+            padding: 24px 0;
+            font-size: 14px;
         }
-        .music-floating-window.mini .player-content {
-            flex-direction: row;
+        .theme-night .playlist-popup {
+            background: rgba(26, 31, 43, 0.95);
+            border-color: rgba(255, 255, 255, 0.08);
+        }
+        .theme-night .playlist-popup .popup-header h4 {
+            color: #e2e8f0;
+        }
+        .theme-night .playlist-popup .popup-header .popup-close {
+            color: #8f9bb3;
+        }
+        .theme-night .playlist-popup .playlist-item {
+            color: #c0c8d8;
+        }
+        .theme-night .playlist-popup .playlist-item:hover {
+            background: rgba(255, 255, 255, 0.06);
+        }
+        .theme-night .playlist-popup .playlist-item.active {
+            background: rgba(124, 155, 207, 0.15);
+            color: #e2e8f0;
+        }
+        .theme-night .playlist-popup .popup-empty {
+            color: #8f9bb3;
+        }
+
+        /* 导入弹窗 */
+        .import-popup-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 360;
+            background: rgba(0, 0, 0, 0.35);
+            backdrop-filter: blur(4px);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            display: flex;
             align-items: center;
+            justify-content: center;
+        }
+        .import-popup-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .import-popup {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(24px);
+            border-radius: 20px;
+            width: 88%;
+            max-width: 340px;
+            padding: 24px 22px 28px;
+            transform: scale(0.92) translateY(12px);
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .import-popup-overlay.active .import-popup {
+            transform: scale(1) translateY(0);
+        }
+        .import-popup .import-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+        }
+        .import-popup .import-header h4 {
+            font-size: 17px;
+            font-weight: 600;
+            color: #1a1a2e;
+        }
+        .import-popup .import-header .import-close {
+            background: transparent;
+            border: none;
+            font-size: 20px;
+            color: #6b6b7a;
+            cursor: pointer;
+            padding: 0 4px;
+        }
+        .import-popup .import-body {
+            display: flex;
+            flex-direction: column;
             gap: 10px;
         }
-        .music-floating-window.mini .disc-area {
-            width: 48px;
-            height: 48px;
-            margin: 0;
-            flex-shrink: 0;
+        .import-popup .import-body .import-option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            border-radius: 12px;
+            border: 1.5px solid #e8ecf1;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: transparent;
+            font-family: inherit;
+            font-size: 15px;
+            color: #1a1a2e;
         }
-        .music-floating-window.mini .song-title {
-            font-size: 14px;
-            font-weight: 600;
-            white-space: nowrap;
-            flex: 1;
-            text-align: left;
-            margin: 0;
+        .import-popup .import-body .import-option:hover {
+            border-color: #7c9bcf;
+            background: rgba(124, 155, 207, 0.04);
         }
-        .music-floating-window.mini .song-artist,
-        .music-floating-window.mini .progress-row,
-        .music-floating-window.mini .ctrl-row .ctrl-btn:not(.play-btn),
-        .music-floating-window.mini .mini-tools,
-        .music-floating-window.mini .mini-playlist,
-        .music-floating-window.mini .window-header .drag-handle {
-            display: none;
+        .import-popup .import-body .import-option .icon {
+            font-size: 22px;
         }
-        .music-floating-window.mini .ctrl-row {
-            gap: 6px;
-            margin: 0;
+        .import-popup .import-body .import-option .label {
+            font-weight: 500;
         }
-        .music-floating-window.mini .ctrl-row .ctrl-btn.play-btn {
-            width: 36px;
-            height: 36px;
-            font-size: 18px;
-            box-shadow: 0 2px 10px rgba(124, 155, 207, 0.3);
+        .import-popup .import-body .import-option .desc {
+            font-size: 12px;
+            color: #6b6b7a;
+            opacity: 0.6;
+        }
+        .theme-night .import-popup {
+            background: rgba(26, 31, 43, 0.95);
+            border-color: rgba(255, 255, 255, 0.08);
+        }
+        .theme-night .import-popup .import-header h4 {
+            color: #e2e8f0;
+        }
+        .theme-night .import-popup .import-header .import-close {
+            color: #8f9bb3;
+        }
+        .theme-night .import-popup .import-body .import-option {
+            border-color: rgba(255, 255, 255, 0.1);
+            color: #c0c8d8;
+        }
+        .theme-night .import-popup .import-body .import-option:hover {
+            border-color: #7c9bcf;
+            background: rgba(124, 155, 207, 0.08);
+        }
+        .theme-night .import-popup .import-body .import-option .desc {
+            color: #8f9bb3;
         }
 
         /* =========================================================
@@ -4649,6 +5104,638 @@
                 padding: 12px 14px;
             }
         }
+
+        /* =========================================================
+           ===== 主题色系统（马卡龙色系 + 日间/夜间模式） =====
+           ========================================================= */
+
+        /* --- 日间模式（默认） --- */
+        .theme-day {
+            --app-bg: #ffffff;
+            --header-bg: #ffffff;
+            --input-bg: #ffffff;
+            --message-bg-other: #ffffff;
+            --message-bg-self: #7c9bcf;
+            --divider-color: #e8ecf1;
+            --text-primary: #1a1a2e;
+            --text-secondary: #6b6b7a;
+            --shadow-color: rgba(0,0,0,0.10);
+            --card-bg: rgba(255,255,255,0.16);
+            --nav-bg: rgba(0,0,0,0.20);
+            --notif-bg: rgba(255,255,255,0.88);
+        }
+        .theme-day .app-container {
+            background: var(--app-bg);
+        }
+        .theme-day .chat-header {
+            background: var(--header-bg);
+            border-bottom-color: var(--divider-color);
+        }
+        .theme-day .chat-input-area {
+            background: var(--input-bg);
+            border-top-color: var(--divider-color);
+        }
+        .theme-day .chat-input-area textarea {
+            background: var(--input-bg);
+            color: var(--text-primary);
+        }
+        .theme-day .message-wrapper.other .message-bubble {
+            background: var(--message-bg-other);
+            color: var(--text-primary);
+        }
+        .theme-day .message-wrapper.self .message-bubble {
+            background: var(--message-bg-self);
+            color: #000000;
+        }
+        .theme-day .settings-panel {
+            background: var(--app-bg);
+        }
+        .theme-day .settings-header {
+            border-bottom-color: var(--divider-color);
+        }
+
+        /* --- 夜间模式 --- */
+        .theme-night {
+            --app-bg: #1a1a2e;
+            --header-bg: #16213e;
+            --input-bg: #1e2a4a;
+            --message-bg-other: #2a3a5a;
+            --message-bg-self: #4a6a8a;
+            --divider-color: #2a3a5a;
+            --text-primary: #e2e8f0;
+            --text-secondary: #8f9bb3;
+            --shadow-color: rgba(0,0,0,0.4);
+            --card-bg: rgba(26,31,43,0.8);
+            --nav-bg: rgba(0,0,0,0.5);
+            --notif-bg: rgba(26,31,43,0.9);
+        }
+        .theme-night .app-container {
+            background: var(--app-bg);
+        }
+        .theme-night .chat-header {
+            background: var(--header-bg);
+            border-bottom-color: var(--divider-color);
+        }
+        .theme-night .chat-header .back-btn,
+        .theme-night .chat-header .header-btn {
+            color: var(--text-secondary);
+        }
+        .theme-night .chat-header .back-btn:hover,
+        .theme-night .chat-header .header-btn:hover {
+            background: rgba(255,255,255,0.08);
+        }
+        .theme-night .header-name {
+            color: var(--text-primary);
+        }
+        .theme-night .header-status .status-line .value {
+            color: var(--text-secondary);
+        }
+        .theme-night .chat-input-area {
+            background: var(--input-bg);
+            border-top-color: var(--divider-color);
+        }
+        .theme-night .chat-input-area textarea {
+            background: var(--input-bg);
+            color: var(--text-primary);
+            border-color: var(--divider-color);
+        }
+        .theme-night .chat-input-area textarea::placeholder {
+            color: var(--text-secondary);
+            opacity: 0.5;
+        }
+        .theme-night .message-wrapper.other .message-bubble {
+            background: var(--message-bg-other);
+            color: var(--text-primary);
+        }
+        .theme-night .message-wrapper.self .message-bubble {
+            background: var(--message-bg-self);
+            color: var(--text-primary);
+        }
+        .theme-night .message-time {
+            color: var(--text-secondary);
+        }
+        .theme-night .message-read-status {
+            color: var(--text-secondary);
+        }
+        .theme-night .message-divider span {
+            background: var(--input-bg);
+            color: var(--text-secondary);
+        }
+        .theme-night .message-divider::before,
+        .theme-night .message-divider::after {
+            background: var(--divider-color);
+        }
+        .theme-night .settings-panel {
+            background: var(--app-bg);
+        }
+        .theme-night .settings-header {
+            border-bottom-color: var(--divider-color);
+        }
+        .theme-night .settings-header h3 {
+            color: var(--text-primary);
+        }
+        .theme-night .settings-group label {
+            color: var(--text-secondary);
+        }
+        .theme-night .settings-group .settings-input {
+            background: var(--input-bg);
+            color: var(--text-primary);
+            border-color: var(--divider-color);
+        }
+        .theme-night .settings-group .settings-input:focus {
+            border-color: #7c9bcf;
+        }
+        .theme-night .settings-group .desc {
+            color: var(--text-secondary);
+        }
+        .theme-night .settings-group .range-row input[type="number"] {
+            background: var(--input-bg);
+            color: var(--text-primary);
+            border-color: var(--divider-color);
+        }
+        .theme-night .settings-group .toggle-row .toggle-label {
+            color: var(--text-primary);
+        }
+        .theme-night .settings-group .settings-danger .danger-btn {
+            color: #d08080;
+        }
+        .theme-night .settings-group .settings-data .data-btn {
+            color: var(--text-secondary);
+            border-color: var(--divider-color);
+        }
+        .theme-night .settings-group .settings-data .data-btn.primary {
+            background: #4a6a8a;
+            color: #fff;
+            border-color: #4a6a8a;
+        }
+        .theme-night .settings-group .wordcard-entry {
+            background: rgba(124,155,207,0.08);
+        }
+        .theme-night .settings-group .wordcard-entry .info .title {
+            color: var(--text-primary);
+        }
+        .theme-night .settings-group .wordcard-entry .info .sub {
+            color: var(--text-secondary);
+        }
+        .theme-night .settings-close {
+            background: var(--input-bg);
+            color: var(--text-secondary);
+        }
+        .theme-night .settings-close:hover {
+            background: var(--divider-color);
+        }
+        .theme-night .desktop-page::before {
+            background: rgba(0,0,0,0.3);
+        }
+        .theme-night .desktop-card {
+            background: var(--card-bg);
+        }
+        .theme-night .desktop-nav {
+            background: var(--nav-bg);
+        }
+        .theme-night .desktop-notification {
+            background: var(--notif-bg);
+            border-color: rgba(255,255,255,0.1);
+        }
+        .theme-night .desktop-notification .notif-sender {
+            color: var(--text-primary);
+        }
+        .theme-night .desktop-notification .notif-text {
+            color: var(--text-secondary);
+        }
+        .theme-night .desktop-notification .notif-close {
+            color: var(--text-secondary);
+        }
+        .theme-night .settings-overlay {
+            background: rgba(0,0,0,0.6);
+        }
+        .theme-night .settings-panel .settings-group .settings-bg-upload .bg-btn {
+            background: var(--input-bg);
+            color: var(--text-primary);
+            border-color: var(--divider-color);
+        }
+        .theme-night .settings-panel .settings-group .settings-bg-upload .bg-clear {
+            color: var(--text-secondary);
+        }
+        .theme-night .settings-panel .settings-group .settings-bg-upload .bg-preview {
+            border-color: var(--divider-color);
+        }
+        .theme-night .wordcard-panel {
+            background: var(--app-bg);
+        }
+        .theme-night .wordcard-panel .wc-header h3 {
+            color: var(--text-primary);
+        }
+        .theme-night .wordcard-panel .wc-header .wc-close {
+            background: var(--input-bg);
+            color: var(--text-secondary);
+        }
+        .theme-night .wordcard-panel .wc-header {
+            border-bottom-color: var(--divider-color);
+        }
+        .theme-night .wc-tabs {
+            border-bottom-color: var(--divider-color);
+        }
+        .theme-night .wc-tabs .tab-btn {
+            color: var(--text-secondary);
+        }
+        .theme-night .wc-tabs .tab-btn.active {
+            color: #7c9bcf;
+            background: rgba(124,155,207,0.15);
+        }
+        .theme-night .wc-toolbar .wc-search {
+            background: var(--input-bg);
+            color: var(--text-primary);
+            border-color: var(--divider-color);
+        }
+        .theme-night .wc-toolbar .wc-btn {
+            color: var(--text-secondary);
+            border-color: var(--divider-color);
+        }
+        .theme-night .wc-toolbar .wc-btn.primary {
+            background: #4a6a8a;
+            color: #fff;
+            border-color: #4a6a8a;
+        }
+        .theme-night .wc-list .wc-item {
+            border-bottom-color: var(--divider-color);
+        }
+        .theme-night .wc-list .wc-item .wc-text {
+            color: var(--text-primary);
+        }
+        .theme-night .wc-list .wc-item:hover {
+            background: rgba(255,255,255,0.04);
+        }
+        .theme-night .wc-list .wc-empty {
+            color: var(--text-secondary);
+        }
+        .theme-night .wc-batch-modal {
+            background: var(--app-bg);
+        }
+        .theme-night .wc-batch-modal .batch-header {
+            border-bottom-color: var(--divider-color);
+        }
+        .theme-night .wc-batch-modal .batch-header h4 {
+            color: var(--text-primary);
+        }
+        .theme-night .wc-batch-modal .batch-body textarea {
+            background: var(--input-bg);
+            color: var(--text-primary);
+            border-color: var(--divider-color);
+        }
+        .theme-night .wc-batch-modal .batch-body .batch-info {
+            color: var(--text-secondary);
+        }
+        .theme-night .wc-batch-modal .batch-footer {
+            border-top-color: var(--divider-color);
+        }
+        .theme-night .wc-batch-modal .batch-footer .b-btn {
+            color: var(--text-secondary);
+            border-color: var(--divider-color);
+        }
+        .theme-night .wc-batch-modal .batch-footer .b-btn.primary {
+            background: #4a6a8a;
+            color: #fff;
+            border-color: #4a6a8a;
+        }
+        .theme-night .modal-panel {
+            background: var(--app-bg);
+            border-top-color: rgba(255,255,255,0.05);
+        }
+        .theme-night .modal-panel .modal-header {
+            border-bottom-color: var(--divider-color);
+        }
+        .theme-night .modal-panel .modal-header h3 {
+            color: var(--text-primary);
+        }
+        .theme-night .modal-panel .style-grid .style-item label {
+            color: var(--text-secondary);
+        }
+        .theme-night .modal-panel .style-grid .style-item .style-options .opt {
+            color: var(--text-secondary);
+            border-color: var(--divider-color);
+        }
+        .theme-night .modal-panel .style-grid .style-item .style-options .opt.active {
+            background: #4a6a8a;
+            border-color: #4a6a8a;
+            color: #fff;
+        }
+        .theme-night .modal-panel .style-grid .style-item .font-options .font-opt {
+            color: var(--text-secondary);
+            border-color: var(--divider-color);
+        }
+        .theme-night .modal-panel .style-grid .style-item .font-options .font-opt.active {
+            background: #4a6a8a;
+            border-color: #4a6a8a;
+            color: #fff;
+        }
+        .theme-night .modal-panel .style-grid .style-item .style-slider input[type="range"] {
+            background: var(--divider-color);
+        }
+        .theme-night .modal-panel .style-grid .style-item .style-slider .slider-value {
+            color: var(--text-primary);
+        }
+        .theme-night .calendar-modal .cal-panel {
+            background: var(--app-bg);
+            border-color: rgba(255,255,255,0.05);
+        }
+        .theme-night .calendar-modal .cal-header h3 {
+            color: var(--text-primary);
+        }
+        .theme-night .calendar-modal .cal-header {
+            border-bottom-color: var(--divider-color);
+        }
+        .theme-night .cal-month-year {
+            color: var(--text-primary);
+        }
+        .theme-night .cal-weekdays {
+            color: var(--text-secondary);
+            border-bottom-color: var(--divider-color);
+        }
+        .theme-night .cal-days .cal-day {
+            color: var(--text-primary);
+        }
+        .theme-night .cal-days .cal-day.other-month {
+            color: var(--text-secondary);
+            opacity: 0.5;
+        }
+        .theme-night .cal-days .cal-day:hover {
+            background: rgba(124,155,207,0.08);
+        }
+        .theme-night .cal-event-tabs .tab-btn {
+            color: var(--text-secondary);
+        }
+        .theme-night .cal-event-tabs .tab-btn.active {
+            color: #7c9bcf;
+            background: rgba(124,155,207,0.15);
+        }
+        .theme-night .cal-event-detail .detail-date {
+            color: var(--text-primary);
+        }
+        .theme-night .cal-event-detail .detail-list .detail-item {
+            color: var(--text-primary);
+            background: rgba(255,255,255,0.04);
+        }
+        .theme-night .cal-event-detail .detail-add input[type="text"] {
+            background: var(--input-bg);
+            color: var(--text-primary);
+            border-color: var(--divider-color);
+        }
+        .theme-night .cal-event-detail .detail-add select {
+            background: var(--input-bg);
+            color: var(--text-primary);
+            border-color: var(--divider-color);
+        }
+        .theme-night .cal-all-events .all-event-group .group-title {
+            color: var(--text-secondary);
+        }
+        .theme-night .cal-all-events .all-event-group .group-item {
+            color: var(--text-primary);
+            background: rgba(255,255,255,0.04);
+        }
+        .theme-night .cal-all-events .all-empty {
+            color: var(--text-secondary);
+        }
+        .theme-night .mail-page {
+            background: var(--app-bg);
+        }
+        .theme-night .mail-header {
+            background: var(--header-bg);
+            border-bottom-color: var(--divider-color);
+        }
+        .theme-night .mail-header h2 {
+            color: var(--text-primary);
+        }
+        .theme-night .mail-tabs {
+            background: var(--header-bg);
+            border-bottom-color: var(--divider-color);
+        }
+        .theme-night .mail-tabs .tab-btn {
+            color: var(--text-secondary);
+        }
+        .theme-night .mail-tabs .tab-btn.active {
+            color: var(--text-primary);
+            border-bottom-color: #7c9bcf;
+        }
+        .theme-night .mail-content {
+            background: var(--app-bg);
+        }
+        .theme-night .mail-list .mail-item {
+            background: var(--input-bg);
+            border-left-color: #4a6a8a;
+        }
+        .theme-night .mail-list .mail-item .mail-meta {
+            color: var(--text-secondary);
+        }
+        .theme-night .mail-list .mail-item .mail-content {
+            color: var(--text-primary);
+        }
+        .theme-night .mail-list .mail-item .mail-reply {
+            background: rgba(124,155,207,0.08);
+        }
+        .theme-night .mail-list .mail-item .mail-reply .reply-label {
+            color: #7c9bcf;
+        }
+        .theme-night .mail-list .mail-item .mail-reply .reply-text {
+            color: var(--text-primary);
+        }
+        .theme-night .mail-empty {
+            color: var(--text-secondary);
+        }
+        .theme-night .mail-write-modal {
+            background: var(--app-bg);
+            border-color: rgba(255,255,255,0.05);
+        }
+        .theme-night .mail-write-modal .mw-header {
+            border-bottom-color: var(--divider-color);
+        }
+        .theme-night .mail-write-modal .mw-header h3 {
+            color: var(--text-primary);
+        }
+        .theme-night .mail-write-modal .mw-paper {
+            background-color: var(--input-bg);
+            border-color: var(--divider-color);
+        }
+        .theme-night .mail-write-modal .mw-paper textarea {
+            color: var(--text-primary);
+        }
+        .theme-night .mail-write-modal .mw-paper textarea::placeholder {
+            color: var(--text-secondary);
+        }
+        .theme-night .mail-write-modal .mw-actions .mw-cancel {
+            background: var(--input-bg);
+            color: var(--text-secondary);
+        }
+        .theme-night .mail-write-modal .mw-paper-options .mw-clear-bg {
+            color: var(--text-secondary);
+            border-color: var(--divider-color);
+        }
+        .theme-night .mail-write-modal .mw-paper-options .mw-upload-btn {
+            color: #7c9bcf;
+            border-color: #7c9bcf;
+        }
+        .theme-night .mail-write-modal .mw-paper-options .mw-color-opt {
+            border-color: var(--divider-color);
+        }
+
+        /* 主题色：马卡龙色系（仅影响主色调和部分背景） */
+        /* 粉 */
+        .theme-pink .chat-header .header-avatar {
+            border-color: #f8bfd0;
+        }
+        .theme-pink .chat-input-area .send-btn {
+            background: #f8bfd0;
+        }
+        .theme-pink .message-wrapper.self .message-bubble {
+            background: #f8bfd0;
+        }
+        .theme-pink .settings-group .toggle-switch.active {
+            background: #f8bfd0;
+        }
+        .theme-pink .desktop-nav .nav-item .badge {
+            background: #f8bfd0;
+        }
+        .theme-pink .calendar-modal .cal-days .cal-day.today {
+            background: #f8bfd0;
+        }
+        .theme-pink .moments-publish-panel .pub-submit {
+            background: #f8bfd0;
+        }
+        .theme-pink .moments-publish-panel .pub-options .opt-group .toggle-switch-mini.active {
+            background: #f8bfd0;
+        }
+
+        /* 蓝 */
+        .theme-blue .chat-header .header-avatar {
+            border-color: #8ba3c8;
+        }
+        .theme-blue .chat-input-area .send-btn {
+            background: #8ba3c8;
+        }
+        .theme-blue .message-wrapper.self .message-bubble {
+            background: #8ba3c8;
+        }
+        .theme-blue .settings-group .toggle-switch.active {
+            background: #8ba3c8;
+        }
+        .theme-blue .desktop-nav .nav-item .badge {
+            background: #8ba3c8;
+        }
+        .theme-blue .calendar-modal .cal-days .cal-day.today {
+            background: #8ba3c8;
+        }
+        .theme-blue .moments-publish-panel .pub-submit {
+            background: #8ba3c8;
+        }
+        .theme-blue .moments-publish-panel .pub-options .opt-group .toggle-switch-mini.active {
+            background: #8ba3c8;
+        }
+
+        /* 青 */
+        .theme-cyan .chat-header .header-avatar {
+            border-color: #a8d9d0;
+        }
+        .theme-cyan .chat-input-area .send-btn {
+            background: #a8d9d0;
+        }
+        .theme-cyan .message-wrapper.self .message-bubble {
+            background: #a8d9d0;
+        }
+        .theme-cyan .settings-group .toggle-switch.active {
+            background: #a8d9d0;
+        }
+        .theme-cyan .desktop-nav .nav-item .badge {
+            background: #a8d9d0;
+        }
+        .theme-cyan .calendar-modal .cal-days .cal-day.today {
+            background: #a8d9d0;
+        }
+        .theme-cyan .moments-publish-panel .pub-submit {
+            background: #a8d9d0;
+        }
+        .theme-cyan .moments-publish-panel .pub-options .opt-group .toggle-switch-mini.active {
+            background: #a8d9d0;
+        }
+
+        /* 橘 */
+        .theme-orange .chat-header .header-avatar {
+            border-color: #f6e8e0;
+        }
+        .theme-orange .chat-input-area .send-btn {
+            background: #f6e8e0;
+        }
+        .theme-orange .message-wrapper.self .message-bubble {
+            background: #f6e8e0;
+            color: #000000;
+        }
+        .theme-orange .settings-group .toggle-switch.active {
+            background: #f6e8e0;
+        }
+        .theme-orange .desktop-nav .nav-item .badge {
+            background: #f6e8e0;
+        }
+        .theme-orange .calendar-modal .cal-days .cal-day.today {
+            background: #f6e8e0;
+        }
+        .theme-orange .moments-publish-panel .pub-submit {
+            background: #f6e8e0;
+        }
+        .theme-orange .moments-publish-panel .pub-options .opt-group .toggle-switch-mini.active {
+            background: #f6e8e0;
+        }
+
+        /* 紫 */
+        .theme-purple .chat-header .header-avatar {
+            border-color: #bdb7df;
+        }
+        .theme-purple .chat-input-area .send-btn {
+            background: #bdb7df;
+        }
+        .theme-purple .message-wrapper.self .message-bubble {
+            background: #bdb7df;
+        }
+        .theme-purple .settings-group .toggle-switch.active {
+            background: #bdb7df;
+        }
+        .theme-purple .desktop-nav .nav-item .badge {
+            background: #bdb7df;
+        }
+        .theme-purple .calendar-modal .cal-days .cal-day.today {
+            background: #bdb7df;
+        }
+        .theme-purple .moments-publish-panel .pub-submit {
+            background: #bdb7df;
+        }
+        .theme-purple .moments-publish-panel .pub-options .opt-group .toggle-switch-mini.active {
+            background: #bdb7df;
+        }
+
+        /* 黄 */
+        .theme-yellow .chat-header .header-avatar {
+            border-color: #f9ecd1;
+        }
+        .theme-yellow .chat-input-area .send-btn {
+            background: #f9ecd1;
+        }
+        .theme-yellow .message-wrapper.self .message-bubble {
+            background: #f9ecd1;
+            color: #000000;
+        }
+        .theme-yellow .settings-group .toggle-switch.active {
+            background: #f9ecd1;
+        }
+        .theme-yellow .desktop-nav .nav-item .badge {
+            background: #f9ecd1;
+        }
+        .theme-yellow .calendar-modal .cal-days .cal-day.today {
+            background: #f9ecd1;
+        }
+        .theme-yellow .moments-publish-panel .pub-submit {
+            background: #f9ecd1;
+        }
+        .theme-yellow .moments-publish-panel .pub-options .opt-group .toggle-switch-mini.active {
+            background: #f9ecd1;
+        }
     </style>
     <style id="themeStyles"></style>
     <style id="bubbleOpacityStyle"></style>
@@ -4677,9 +5764,9 @@
                 <input type="file" accept="image/*" id="desktopBgInput">
             </div>
             <div class="desktop-notification" id="desktopNotif">
-                <div class="notif-avatar"><img id="notifAvatar" src="" alt="沉舟"></div>
+                <div class="notif-avatar"><img id="notifAvatar" src="" alt="梦角"></div>
                 <div class="notif-body">
-                    <div class="notif-sender" id="notifSender">沉舟</div>
+                    <div class="notif-sender" id="notifSender">梦角</div>
                     <div class="notif-text" id="notifText">新消息</div>
                 </div>
                 <button class="notif-close" id="notifClose">✕</button>
@@ -4718,10 +5805,10 @@
             <header class="chat-header" id="chatHeader">
                 <button class="back-btn" id="chatBackBtn" title="返回桌面">‹</button>
                 <div class="header-avatar" id="headerAvatar">
-                    <img id="headerAvatarImg" src="" alt="沉舟">
+                    <img id="headerAvatarImg" src="" alt="梦角">
                 </div>
                 <div class="header-info">
-                    <div class="header-name" id="headerName">沉舟</div>
+                    <div class="header-name" id="headerName">梦角</div>
                     <div class="header-status" id="headerStatus">
                         <div class="status-line"><span class="value" id="statusState">静候</span></div>
                         <div class="status-line"><span class="value mood" id="statusMood">🌙</span></div>
@@ -4737,7 +5824,7 @@
             <div class="chat-messages" id="chatMessages">
                 <div class="empty-state" id="emptyState">
                     <div class="icon">🌙</div>
-                    <p>与沉舟的私密空间</p>
+                    <p>与梦角的私密空间</p>
                     <div class="sub">写下你想说的话吧</div>
                 </div>
                 <div id="messageContainer"></div>
@@ -4745,7 +5832,7 @@
             <div class="chat-input-area" id="inputArea">
                 <div class="reply-preview" id="replyPreview">
                     <div class="reply-info">
-                        <span class="r-sender" id="replySender">沉舟</span>
+                        <span class="r-sender" id="replySender">梦角</span>
                         <span class="r-text" id="replyText">引用内容</span>
                     </div>
                     <button class="reply-cancel" id="replyCancel">✕</button>
@@ -4780,8 +5867,8 @@
         <div class="call-overlay" id="callOverlay">
             <div class="call-bg" id="callBg"></div>
             <div class="call-content">
-                <div class="call-avatar" id="callAvatar"><img id="callAvatarImg" src="" alt="沉舟"></div>
-                <div class="call-name" id="callName">沉舟</div>
+                <div class="call-avatar" id="callAvatar"><img id="callAvatarImg" src="" alt="梦角"></div>
+                <div class="call-name" id="callName">梦角</div>
                 <div class="call-status" id="callStatus">正在呼叫…</div>
                 <div class="call-timer" id="callTimer">00:00</div>
                 <div class="call-actions">
@@ -4792,7 +5879,7 @@
             </div>
         </div>
         <div class="call-mini" id="callMini">
-            <div class="mini-avatar" id="miniAvatar"><img id="miniAvatarImg" src="" alt="沉舟"></div>
+            <div class="mini-avatar" id="miniAvatar"><img id="miniAvatarImg" src="" alt="梦角"></div>
             <div class="mini-timer" id="miniTimer">00:00</div>
             <div class="mini-status" id="miniStatus">通话中</div>
             <button class="mini-hangup" id="miniHangupBtn">✕</button>
@@ -4811,7 +5898,7 @@
                         <span class="icon">📇</span>
                         <div class="info">
                             <div class="title">字卡管理</div>
-                            <div class="sub">管理沉舟的回复字卡 · 分组 · 批量导入</div>
+                            <div class="sub">管理梦角的回复字卡 · 分组 · 批量导入</div>
                         </div>
                     </div>
                     <span class="entry-arrow">›</span>
@@ -4829,10 +5916,10 @@
                 </div>
             </div>
             <div class="settings-group">
-                <label>沉舟头像</label>
+                <label>梦角头像</label>
                 <div class="settings-row">
                     <div class="avatar-upload" id="sinkAvatarUpload">
-                        <img id="sinkAvatarImg" src="" alt="沉舟头像">
+                        <img id="sinkAvatarImg" src="" alt="梦角头像">
                         <input type="file" accept="image/*" id="sinkAvatarInput">
                         <div class="placeholder" id="sinkAvatarPlaceholder">+</div>
                     </div>
@@ -4840,7 +5927,7 @@
                 </div>
             </div>
             <div class="settings-group">
-                <label>沉舟备注名</label>
+                <label>梦角备注名</label>
                 <div class="settings-row">
                     <input class="settings-input" id="sinkNameInput" type="text" placeholder="输入备注名" maxlength="20">
                     <span class="desc" style="font-size:12px;">显示在顶部</span>
@@ -4871,7 +5958,7 @@
             </div>
             <div class="settings-group" style="border-top:1px solid #e8ecf1; padding-top:12px;">
                 <label>🤖 梦角回复控制</label>
-                <div class="desc" style="margin-bottom:6px;">调整沉舟回复的速度、数量和行为</div>
+                <div class="desc" style="margin-bottom:6px;">调整梦角回复的速度、数量和行为</div>
                 <div style="margin-bottom:8px;">
                     <div style="font-size:13px;color:#6b6b7a;margin-bottom:4px;">回复速度范围</div>
                     <div class="range-row">
@@ -4880,7 +5967,7 @@
                         <input type="number" id="replySpeedMax" min="1" max="30" value="5">
                         <span class="range-label">分钟</span>
                     </div>
-                    <div class="desc">您发送消息后，沉舟等待的随机时间区间</div>
+                    <div class="desc">您发送消息后，梦角等待的随机时间区间</div>
                 </div>
                 <div style="margin-bottom:8px;">
                     <div style="font-size:13px;color:#6b6b7a;margin-bottom:4px;">单次回复最大条数</div>
@@ -4898,7 +5985,7 @@
                             <span class="toggle-knob"></span>
                         </div>
                     </div>
-                    <div class="desc">开启后，沉舟会从字卡库中抽取多条组合成一条长消息回复</div>
+                    <div class="desc">开启后，梦角会从字卡库中抽取多条组合成一条长消息回复</div>
                 </div>
                 <div style="margin-bottom:4px;">
                     <div style="font-size:13px;color:#6b6b7a;margin-bottom:4px;">主动发消息</div>
@@ -4908,7 +5995,7 @@
                             <span class="toggle-knob"></span>
                         </div>
                     </div>
-                    <div class="desc">开启后，沉舟会每隔 8~20 秒主动发一条消息（概率极高）</div>
+                    <div class="desc">开启后，梦角会每隔 8~20 秒主动发一条消息（概率极高）</div>
                 </div>
             </div>
             <div class="settings-group" style="border-top:1px solid #e8ecf1; padding-top:12px;">
@@ -5044,7 +6131,7 @@
                         position:relative;
                     ">
                         <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:8px;">
-                            <span style="font-size:14px; font-weight:600; color:#7c9bcf;">✉️ 给沉舟的信</span>
+                            <span style="font-size:14px; font-weight:600; color:#7c9bcf;">✉️ 给梦角的信</span>
                             <span style="font-size:12px; color:#8e8e9a; opacity:0.6;">点击写信</span>
                         </div>
                         <div style="flex:1; display:flex; flex-direction:column; justify-content:center; padding:8px 0;">
@@ -5056,7 +6143,7 @@
                                 <span style="font-size:12px; background:rgba(124,155,207,0.1); padding:2px 12px; border-radius:12px; color:#7c9bcf;">🖼️ 可传底图</span>
                             </div>
                         </div>
-                        <div style="position:absolute; bottom:8px; right:14px; font-size:13px; color:#b0b8c4; letter-spacing:1px;">✧ 沉舟收</div>
+                        <div style="position:absolute; bottom:8px; right:14px; font-size:13px; color:#b0b8c4; letter-spacing:1px;">✧ 梦角收</div>
                     </div>
                     <div style="display:flex; gap:8px; justify-content:flex-end; padding:4px 0;">
                         <button class="mail-open-write-btn" id="mailOpenWriteBtn" style="
@@ -5123,7 +6210,7 @@
                     background-size: 20px 20px;
                     background-blend-mode: overlay;
                 ">
-                    <textarea id="mwInput" placeholder="写下你想对沉舟说的话…" maxlength="500" style="background:transparent!important;"></textarea>
+                    <textarea id="mwInput" placeholder="写下你想对梦角说的话…" maxlength="500" style="background:transparent!important;"></textarea>
                 </div>
                 <div class="mw-actions">
                     <button class="mw-cancel" id="mwCancel">取消</button>
@@ -5188,104 +6275,172 @@
                     <h3>🎨 个性化</h3>
                     <button class="close-modal" id="closeStyle">✕</button>
                 </div>
-                <div class="style-group">
-                    <label>界面主题</label>
-                    <div class="style-options" id="themeStyleOptions">
-                        <button class="opt active" data-value="default">默认</button>
-                        <button class="opt" data-value="blue">蓝</button>
-                        <button class="opt" data-value="deepblue">深蓝</button>
-                        <button class="opt" data-value="glass">全半透磨砂</button>
-                        <button class="opt" data-value="glass2">半透明磨砂</button>
+
+                <!-- 使用网格布局 -->
+                <div class="style-grid">
+
+                    <!-- 日间/夜间模式 -->
+                    <div class="style-item" style="grid-column: 1 / -1;">
+                        <label>🌓 主题模式</label>
+                        <div class="style-options" id="modeOptions">
+                            <button class="opt active" data-value="day">☀️ 日间</button>
+                            <button class="opt" data-value="night">🌙 夜间</button>
+                        </div>
+                        <div class="desc">切换全局日间/夜间模式</div>
                     </div>
-                </div>
-                <div class="style-group">
-                    <label>气泡样式</label>
-                    <div class="style-options" id="bubbleStyleOptions">
-                        <button class="opt active" data-value="default">默认</button>
-                        <button class="opt" data-value="transparent">简约透明</button>
-                        <button class="opt" data-value="pink">粉色棉花糖</button>
-                        <button class="opt" data-value="misty">雾蓝</button>
-                        <button class="opt" data-value="qq">QQ气泡</button>
-                        <button class="opt" data-value="frost">霜雪半透明</button>
-                        <button class="opt" data-value="black">黑灰</button>
-                        <button class="opt" data-value="imessage">仿iMessage</button>
+
+                    <!-- 马卡龙主题色 — 分两列显示 -->
+                    <div class="style-item" style="grid-column: 1 / -1;">
+                        <label>🎨 马卡龙主题色</label>
+                        <div class="style-options" id="themeColorOptions" style="display: grid; grid-template-columns: 1fr 1fr; gap: 4px;">
+                            <button class="opt active" data-value="default">✨ 默认</button>
+                            <button class="opt" data-value="pink">🌸 粉</button>
+                            <button class="opt" data-value="blue">💙 蓝</button>
+                            <button class="opt" data-value="cyan">🌊 青</button>
+                            <button class="opt" data-value="orange">🍊 橘</button>
+                            <button class="opt" data-value="purple">💜 紫</button>
+                            <button class="opt" data-value="yellow">🌻 黄</button>
+                        </div>
+                        <div class="desc">更改主题色（不影响气泡样式）</div>
                     </div>
-                </div>
-                <div class="style-group">
-                    <label>气泡透明度</label>
-                    <div class="style-slider">
-                        <input type="range" id="bubbleOpacitySlider" min="10" max="100" value="100">
-                        <span class="slider-value" id="bubbleOpacityValue">100%</span>
+
+                    <!-- 气泡样式 — 分两列 -->
+                    <div class="style-item" style="grid-column: 1 / -1;">
+                        <label>💬 气泡样式</label>
+                        <div class="style-options" id="bubbleStyleOptions" style="display: grid; grid-template-columns: 1fr 1fr; gap: 4px;">
+                            <button class="opt active" data-value="default">默认</button>
+                            <button class="opt" data-value="summer">夏日萤语</button>
+                            <button class="opt" data-value="zhuang">庄周梦蝶</button>
+                            <button class="opt" data-value="winter">冬日的信笺</button>
+                            <button class="opt" data-value="sea">海盐</button>
+                            <button class="opt" data-value="green">青与梅</button>
+                            <button class="opt" data-value="dream">梦中乐园</button>
+                        </div>
+                        <div class="desc">选择聊天气泡的配色风格</div>
                     </div>
-                    <div class="desc">调整消息气泡的不透明度</div>
-                </div>
-                <div class="style-group">
-                    <label>全局字体</label>
-                    <div class="font-options" id="fontOptions">
-                        <button class="font-opt active" data-font="default">
-                            <span class="font-preview" style="font-family: system-ui, sans-serif;">示例</span>
-                            <span class="font-name">默认</span>
-                        </button>
-                        <button class="font-opt" data-font="serif">
-                            <span class="font-preview" style="font-family: 'Noto Serif SC', serif;">示例</span>
-                            <span class="font-name">衬线</span>
-                        </button>
-                        <button class="font-opt" data-font="sans">
-                            <span class="font-preview" style="font-family: 'Noto Sans SC', sans-serif;">示例</span>
-                            <span class="font-name">无衬线</span>
-                        </button>
-                        <button class="font-opt" data-font="cursive">
-                            <span class="font-preview" style="font-family: 'ZCOOL KuaiLe', cursive;">示例</span>
-                            <span class="font-name">手写</span>
-                        </button>
-                        <button class="font-opt" data-font="round">
-                            <span class="font-preview" style="font-family: 'ZCOOL XiaoWei', cursive;">示例</span>
-                            <span class="font-name">圆体</span>
-                        </button>
+
+                    <!-- 气泡透明度 -->
+                    <div class="style-item" style="grid-column: 1 / -1;">
+                        <label>🔆 气泡透明度</label>
+                        <div class="style-slider">
+                            <input type="range" id="bubbleOpacitySlider" min="10" max="100" value="100">
+                            <span class="slider-value" id="bubbleOpacityValue">100%</span>
+                        </div>
+                        <div class="desc">调整消息气泡的不透明度</div>
                     </div>
-                    <div class="desc">切换后全局字体立即改变</div>
-                </div>
+
+                    <!-- 全局字体 — 分两列 -->
+                    <div class="style-item" style="grid-column: 1 / -1;">
+                        <label>🔤 全局字体</label>
+                        <div class="font-options" id="fontOptions" style="display: grid; grid-template-columns: 1fr 1fr; gap: 4px;">
+                            <button class="font-opt active" data-font="default">
+                                <span class="font-preview" style="font-family: system-ui, sans-serif;">示例</span>
+                                <span class="font-name">默认</span>
+                            </button>
+                            <button class="font-opt" data-font="serif">
+                                <span class="font-preview" style="font-family: 'Noto Serif SC', serif;">示例</span>
+                                <span class="font-name">衬线</span>
+                            </button>
+                            <button class="font-opt" data-font="sans">
+                                <span class="font-preview" style="font-family: 'Noto Sans SC', sans-serif;">示例</span>
+                                <span class="font-name">无衬线</span>
+                            </button>
+                            <button class="font-opt" data-font="cursive">
+                                <span class="font-preview" style="font-family: 'ZCOOL KuaiLe', cursive;">示例</span>
+                                <span class="font-name">手写</span>
+                            </button>
+                            <button class="font-opt" data-font="round">
+                                <span class="font-preview" style="font-family: 'ZCOOL XiaoWei', cursive;">示例</span>
+                                <span class="font-name">圆体</span>
+                            </button>
+                        </div>
+                        <div class="desc">切换后全局字体立即改变</div>
+                    </div>
+
+                </div><!-- end style-grid -->
             </div>
         </div>
 
-        <!-- ===== 音乐播放器 ===== -->
+        <!-- ===== （全新设计） ===== -->
         <div class="music-floating-window" id="musicFloatingWindow">
             <div class="window-header">
                 <span class="drag-handle"></span>
                 <div class="window-controls">
-                    <button id="toggleMiniBtn" title="切换迷你模式">─</button>
+                    <button id="toggleMiniBtn" title="切换迷你模式">−</button>
                     <button class="close-window-btn" id="closeMusicWindow" title="关闭播放器">✕</button>
                 </div>
             </div>
             <div class="player-content">
-                <div class="disc-area">
-                    <div class="disc-record" id="discRecord">
-                        <img class="cover-img" id="discCoverImg" src="" alt="封面">
-                        <span class="cover-placeholder" id="discPlaceholder">🎵</span>
+                <!-- 顶部：歌名 + 艺术家 -->
+                <div class="player-top">
+                    <div class="song-title" id="windowSongName">未播放</div>
+                    <div class="song-artist" id="windowSongArtist">梦角 · 传讯</div>
+                </div>
+                <!-- 中间：封面 + 进度条 -->
+                <div class="player-mid">
+                    <div class="disc-area">
+                        <div class="disc-record" id="discRecord">
+                            <img class="cover-img" id="discCoverImg" src="" alt="封面">
+                            <span class="cover-placeholder" id="discPlaceholder">♪</span>
+                        </div>
+                    </div>
+                    <div class="progress-area">
+                        <div class="progress-row">
+                            <span class="time-label" id="winCurrentTime">0:00</span>
+                            <input type="range" id="winProgress" min="0" max="100" value="0" step="0.1">
+                            <span class="time-label" id="winDuration">0:00</span>
+                        </div>
                     </div>
                 </div>
-                <div class="song-title" id="windowSongName">未播放</div>
-                <div class="song-artist" id="windowSongArtist">沉舟 · 传讯</div>
-                <div class="progress-row">
-                    <span class="time-label" id="winCurrentTime">0:00</span>
-                    <input type="range" id="winProgress" min="0" max="100" value="0" step="0.1">
-                    <span class="time-label" id="winDuration">0:00</span>
+                <!-- 底部控制 -->
+                <div class="player-bottom">
+                    <div class="ctrl-left">
+                        <button class="ctrl-btn action-btn" id="winImportBtn" title="导入音乐">➕</button>
+                    </div>
+                    <div class="ctrl-center" style="display:flex; align-items:center; gap:2px;">
+                        <button class="ctrl-btn" id="winPrevBtn" title="上一首">⏮</button>
+                        <button class="ctrl-btn play-btn" id="winPlayBtn" title="播放/暂停">▶</button>
+                        <button class="ctrl-btn" id="winNextBtn" title="下一首">⏭</button>
+                    </div>
+                    <div class="ctrl-right">
+                        <button class="ctrl-btn action-btn" id="winListToggle" title="播放列表">☰</button>
+                    </div>
                 </div>
-                <div class="ctrl-row">
-                    <button class="ctrl-btn" id="winPrevBtn" title="上一首">⏮</button>
-                    <button class="ctrl-btn play-btn" id="winPlayBtn" title="播放/暂停">▶</button>
-                    <button class="ctrl-btn" id="winNextBtn" title="下一首">⏭</button>
+                <!-- 隐藏的上传和封面按钮（通过导入弹窗和封面点击触发） -->
+                <input type="file" id="winFileInput" accept="audio/*" style="display:none;">
+                <input type="file" id="winCoverInput" accept="image/*" style="display:none;">
+            </div>
+        </div>
+
+        <!-- 播放列表弹窗 -->
+        <div class="playlist-popup-overlay" id="playlistPopupOverlay">
+            <div class="playlist-popup">
+                <div class="popup-header">
+                    <h4>📋 播放列表</h4>
+                    <button class="popup-close" id="playlistPopupClose">✕</button>
                 </div>
-                <div class="mini-tools">
-                    <button class="tool-btn" id="winListToggle">📋 列表 (<span id="winListCount">0</span>)</button>
-                    <button class="tool-btn" id="winImportBtn">➕ 导入</button>
-                    <button class="tool-btn" id="winFileBtn">📁 上传</button>
-                    <button class="tool-btn" id="winCoverBtn">🖼️ 封面</button>
-                    <input type="file" id="winFileInput" accept="audio/*" style="display:none;">
-                    <input type="file" id="winCoverInput" accept="image/*" style="display:none;">
+                <div class="popup-list" id="playlistPopupList">
+                    <div class="popup-empty">列表为空，添加歌曲吧 ✨</div>
                 </div>
-                <div class="mini-playlist" id="winPlaylistContainer">
-                    <div id="winPlaylist"></div>
+            </div>
+        </div>
+
+        <!-- 导入弹窗 -->
+        <div class="import-popup-overlay" id="importPopupOverlay">
+            <div class="import-popup">
+                <div class="import-header">
+                    <h4>➕ 导入音乐</h4>
+                    <button class="import-close" id="importPopupClose">✕</button>
+                </div>
+                <div class="import-body">
+                    <button class="import-option" id="importLinkOption">
+                        <span class="icon">🔗</span>
+                        <span><span class="label">导入链接</span><br><span class="desc">输入音乐URL (mp3, m4a, wav)</span></span>
+                    </button>
+                    <button class="import-option" id="importFileOption">
+                        <span class="icon">📁</span>
+                        <span><span class="label">导入文件</span><br><span class="desc">从本地选择音频文件</span></span>
+                    </button>
                 </div>
             </div>
         </div>
@@ -5343,7 +6498,7 @@
                 <button class="back-btn" id="profileBackBtn">‹</button>
                 <div class="profile-info-card">
                     <div class="p-text">
-                        <span class="p-name" id="profileName">沉舟</span>
+                        <span class="p-name" id="profileName">梦角</span>
                         <span class="p-count" id="profileCount">共 0 条朋友圈</span>
                     </div>
                     <div class="p-avatar" id="profileAvatar">
@@ -5402,7 +6557,7 @@
                     <button class="fw-close" id="forwardClose">✕</button>
                 </div>
                 <div class="fw-original" id="forwardOriginal">
-                    <span class="fw-sender">沉舟</span>：原内容…
+                    <span class="fw-sender">梦角</span>：原内容…
                 </div>
                 <textarea id="forwardComment" placeholder="说点什么…（可选）" maxlength="200"></textarea>
                 <div class="fw-actions">
@@ -5438,7 +6593,7 @@
                 </div>
                 <div class="ms-group" style="border-top:1px solid #e8ecf1; padding-top:12px;">
                     <label>🤖 梦角朋友圈控制</label>
-                    <div class="desc" style="margin-bottom:6px;">控制沉舟是否发布朋友圈及频率</div>
+                    <div class="desc" style="margin-bottom:6px;">控制梦角是否发布朋友圈及频率</div>
                     <div style="margin-bottom:8px;">
                         <div style="font-size:13px;color:#6b6b7a;margin-bottom:4px;">梦角发朋友圈</div>
                         <div class="toggle-row">
@@ -5447,7 +6602,7 @@
                                 <span class="toggle-knob"></span>
                             </div>
                         </div>
-                        <div class="desc">开启后，沉舟会不定期发布朋友圈</div>
+                        <div class="desc">开启后，梦角会不定期发布朋友圈</div>
                     </div>
                     <div style="margin-bottom:4px;">
                         <div style="font-size:13px;color:#6b6b7a;margin-bottom:4px;">发朋友圈间隔（分钟）</div>
@@ -5455,7 +6610,7 @@
                             <input type="number" id="sinkMomentsInterval" min="3" max="120" value="15">
                             <span class="range-label">分钟</span>
                         </div>
-                        <div class="desc">沉舟发布朋友圈的平均间隔时间</div>
+                        <div class="desc">梦角发布朋友圈的平均间隔时间</div>
                     </div>
                 </div>
                 <div class="ms-group" style="border-top:1px solid #e8ecf1; padding-top:12px;">
@@ -5574,7 +6729,7 @@
             const mailOpenWriteBtn = document.getElementById('mailOpenWriteBtn');
             const mailWriteCard = document.getElementById('mailWriteCard');
             const colorOpts = document.querySelectorAll('.mw-color-opt');
-            let mwBgData = null; // 存储上传的底图
+            let mwBgData = null;
 
             // =========================================================
             // 数据
@@ -5657,7 +6812,7 @@
                 moments = [{
                     id: generateId(),
                     userId: 'sink',
-                    userName: '沉舟',
+                    userName: '梦角',
                     userAvatar: sinkAvatar,
                     content: '今天天气真好，适合出门走走 🌞',
                     time: now - 3600000 * 2,
@@ -5665,7 +6820,7 @@
                     comments: [
                         { id: generateId(), userId: 'user', userName: '我', content: '确实不错！',
                             time: now - 3600000 * 1.5 },
-                        { id: generateId(), userId: 'sink', userName: '沉舟', content: '要不要一起？ 😊',
+                        { id: generateId(), userId: 'sink', userName: '梦角', content: '要不要一起？ 😊',
                             time: now - 3600000 * 1.2, replyTo: { userId: 'user', userName: '我' } }
                     ],
                     forwards: [],
@@ -5682,9 +6837,9 @@
                     userAvatar: myAvatar,
                     content: '昨晚做了一个很美的梦 🌙',
                     time: now - 3600000 * 5,
-                    likes: [{ userId: 'sink', userName: '沉舟' }],
+                    likes: [{ userId: 'sink', userName: '梦角' }],
                     comments: [
-                        { id: generateId(), userId: 'sink', userName: '沉舟', content: '梦到什么了？',
+                        { id: generateId(), userId: 'sink', userName: '梦角', content: '梦到什么了？',
                             time: now - 3600000 * 4.5 }
                     ],
                     forwards: [],
@@ -5698,7 +6853,7 @@
                 moments.push({
                     id: generateId(),
                     userId: 'sink',
-                    userName: '沉舟',
+                    userName: '梦角',
                     userAvatar: sinkAvatar,
                     content: '转发一下～ 🌟',
                     time: now - 3600000 * 1,
@@ -5741,7 +6896,6 @@
                 const avatarSrc = moment.userAvatar || (isMine ? (settings.myAvatar || '') : (settings.sinkAvatar ||
                 ''));
 
-                // 删除按钮
                 const delBtn = document.createElement('button');
                 delBtn.className = 'moment-delete';
                 delBtn.innerHTML = '🗑️';
@@ -5773,7 +6927,7 @@
                 const nameEl = header.querySelector('.m-name');
                 const avatarEl = header.querySelector('.m-avatar');
                 const enterProfile = () => {
-                    if (moment.userId === 'sink') showProfile('sink', '沉舟', settings.sinkAvatar || '');
+                    if (moment.userId === 'sink') showProfile('sink', '梦角', settings.sinkAvatar || '');
                     else if (moment.userId === 'user') showProfile('user', '我', settings.myAvatar || '');
                 };
                 nameEl.addEventListener('click', enterProfile);
@@ -5862,7 +7016,7 @@
                         item.querySelectorAll('.c-sender').forEach(el => {
                             el.addEventListener('click', function() {
                                 const uid = this.dataset.userid;
-                                if (uid === 'sink') showProfile('sink', '沉舟', settings
+                                if (uid === 'sink') showProfile('sink', '梦角', settings
                                     .sinkAvatar || '');
                                 else if (uid === 'user') showProfile('user', '我', settings
                                     .myAvatar || '');
@@ -5963,8 +7117,8 @@
                     moment.likes.push({ userId: 'user', userName: '我' });
                     if (momentsSettings.sinkMomentsEnabled && Math.random() < 0.3) {
                         if (!moment.likes.find(l => l.userId === 'sink')) {
-                            moment.likes.push({ userId: 'sink', userName: '沉舟' });
-                            notifyInteraction('沉舟点赞了你的朋友圈', moment.content.substring(0, 20));
+                            moment.likes.push({ userId: 'sink', userName: '梦角' });
+                            notifyInteraction('梦角点赞了你的朋友圈', moment.content.substring(0, 20));
                         }
                     }
                 }
@@ -5987,7 +7141,7 @@
                         const rcmt = {
                             id: generateId(),
                             userId: 'sink',
-                            userName: '沉舟',
+                            userName: '梦角',
                             content: reply,
                             time: Date.now(),
                             replyTo: { userId: 'user', userName: '我' }
@@ -5995,7 +7149,7 @@
                         moment.comments.push(rcmt);
                         saveMomentsData();
                         renderMoments();
-                        notifyInteraction('沉舟评论了你的朋友圈', reply);
+                        notifyInteraction('梦角评论了你的朋友圈', reply);
                     }, 1000 + Math.random() * 1500);
                 }
             }
@@ -6028,10 +7182,10 @@
                         if (m) {
                             if (!m.likes) m.likes = [];
                             if (!m.likes.find(l => l.userId === 'sink')) {
-                                m.likes.push({ userId: 'sink', userName: '沉舟' });
+                                m.likes.push({ userId: 'sink', userName: '梦角' });
                                 saveMomentsData();
                                 renderMoments();
-                                notifyInteraction('沉舟点赞了你的朋友圈', moment.content.substring(0, 20));
+                                notifyInteraction('梦角点赞了你的朋友圈', moment.content.substring(0, 20));
                             }
                         }
                     }, 2000 + Math.random() * 2000);
@@ -6040,7 +7194,7 @@
 
             function publishSinkMoment() {
                 if (!momentsSettings.sinkMomentsEnabled) return;
-                const sinkName = settings.sinkName || '沉舟';
+                const sinkName = settings.sinkName || '梦角';
                 const avatar = settings.sinkAvatar || '';
                 const wordCardsAll = window.__sinkChat ? window.__sinkChat.wordCards() : null;
                 let content = '';
@@ -6087,15 +7241,15 @@
                 saveMomentsData();
                 renderMoments();
                 if (at.length > 0) {
-                    notifyInteraction('沉舟在朋友圈中提到了你', content.substring(0, 30));
+                    notifyInteraction('梦角在朋友圈中提到了你', content.substring(0, 30));
                 } else {
-                    notifyInteraction('沉舟发布了新朋友圈', content.substring(0, 30));
+                    notifyInteraction('梦角发布了新朋友圈', content.substring(0, 30));
                 }
                 if (!desktopPage.classList.contains('hidden')) {
-                    showDesktopNotif('沉舟发布了朋友圈', content, avatar);
+                    showDesktopNotif('梦角发布了朋友圈', content, avatar);
                 }
                 if (settings.notification) {
-                    showNotification('📷 沉舟发布了朋友圈', content);
+                    showNotification('📷 梦角发布了朋友圈', content);
                 }
             }
 
@@ -6148,7 +7302,7 @@
                         const sinkMoment = {
                             id: generateId(),
                             userId: 'sink',
-                            userName: settings.sinkName || '沉舟',
+                            userName: settings.sinkName || '梦角',
                             userAvatar: sinkAvatar,
                             content: '转发了一条朋友圈',
                             time: Date.now(),
@@ -6170,7 +7324,7 @@
                         moments.push(sinkMoment);
                         saveMomentsData();
                         renderMoments();
-                        notifyInteraction('沉舟转发了你的朋友圈', forwardTarget.content.substring(0, 20));
+                        notifyInteraction('梦角转发了你的朋友圈', forwardTarget.content.substring(0, 20));
                     }, 3000 + Math.random() * 2000);
                 }
             }
@@ -6330,7 +7484,6 @@
                 }
             }
 
-            // 写信
             function sendMail() {
                 const content = mwInput.value.trim();
                 if (!content) { alert('请输入信件内容'); return; }
@@ -6354,7 +7507,6 @@
                 closeWriteModal();
                 switchMailTab('sent');
                 renderMailLists();
-                // 30分钟后显示预计回复时间
                 setTimeout(() => {
                     const l = letters.find(le => le.id === letter.id);
                     if (l && l.status === 'waiting' && !l.estimatedReplyTime) {
@@ -6362,14 +7514,13 @@
                         l.estimatedReplyTime = Date.now() + delay;
                         saveLettersData();
                         renderMailLists();
-                        notifyInteraction('📬 沉舟预计 ' + (delay / 3600000).toFixed(1) + ' 小时后回复你的信', content.substring(
+                        notifyInteraction('📬 梦角预计 ' + (delay / 3600000).toFixed(1) + ' 小时后回复你的信', content.substring(
                             0, 20));
                     }
                 }, 1800000);
-                notifyInteraction('📤 信件已发送', '沉舟将在稍后回复你');
+                notifyInteraction('📤 信件已发送', '梦角将在稍后回复你');
             }
 
-            // 检查回信
             function checkMailReplies() {
                 const now = Date.now();
                 let updated = false;
@@ -6397,12 +7548,12 @@
                         l.replyTime = Date.now();
                         l.read = false;
                         updated = true;
-                        notifyInteraction('📬 沉舟回信了', reply.substring(0, 30));
+                        notifyInteraction('📬 梦角回信了', reply.substring(0, 30));
                         if (!desktopPage.classList.contains('hidden')) {
-                            showDesktopNotif('沉舟回信', reply, settings.sinkAvatar || '');
+                            showDesktopNotif('梦角回信', reply, settings.sinkAvatar || '');
                         }
                         if (settings.notification) {
-                            showNotification('📬 沉舟回信了', reply);
+                            showNotification('📬 梦角回信了', reply);
                         }
                     }
                 });
@@ -6413,7 +7564,6 @@
                 }
             }
 
-            // 渲染信箱列表
             function renderMailLists() {
                 const sent = letters.filter(l => l.sender === 'user').sort((a, b) => b.timestamp - a.timestamp);
                 const sentContainer = document.getElementById('sentItems');
@@ -6449,7 +7599,7 @@
                             <div class="mail-content">${l.content}</div>
                             ${l.status === 'replied' ? `
                                 <div class="mail-reply">
-                                    <div class="reply-label">📬 沉舟回信：</div>
+                                    <div class="reply-label">📬 梦角回信：</div>
                                     <div class="reply-text">${l.replyContent}</div>
                                 </div>
                             ` : ''}
@@ -6483,7 +7633,7 @@
                             </div>
                             <div class="mail-content">${l.content}</div>
                             <div class="mail-reply">
-                                <div class="reply-label">📬 沉舟回信：</div>
+                                <div class="reply-label">📬 梦角回信：</div>
                                 <div class="reply-text">${l.replyContent}</div>
                             </div>
                         `;
@@ -6500,7 +7650,6 @@
                 }
             }
 
-            // 切换信箱Tab
             function switchMailTab(tab) {
                 const tabs = document.querySelectorAll('.mail-tabs .tab-btn');
                 tabs.forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tab));
@@ -6512,10 +7661,8 @@
                 }
             }
 
-            // 写信弹窗控制
             function openWriteModal() {
                 mailWriteOverlay.classList.add('active');
-                // 恢复上次使用的信纸设置
                 if (mwBgData) {
                     mwPaper.style.backgroundImage = 'url(' + mwBgData + ')';
                     mwPaper.style.backgroundColor = 'transparent';
@@ -6536,7 +7683,6 @@
                 mailWriteOverlay.classList.remove('active');
             }
 
-            // 更新信纸样式
             function updatePaper() {
                 if (mwBgData) {
                     mwPaper.style.backgroundImage = 'url(' + mwBgData + ')';
@@ -6545,7 +7691,6 @@
                     mwPaper.style.backgroundPosition = 'center';
                     mwPaper.style.backgroundRepeat = 'no-repeat';
                     mwPaper.style.backgroundBlendMode = 'normal';
-                    // 取消颜色高亮
                     colorOpts.forEach(c => c.classList.remove('active'));
                     mwClearBg.style.display = 'inline-block';
                 } else {
@@ -6558,7 +7703,6 @@
                         mwPaper.style.backgroundBlendMode = 'overlay';
                         mwClearBg.style.display = 'inline-block';
                     } else {
-                        // 默认选择第一个颜色
                         const firstColor = document.querySelector('.mw-color-opt');
                         if (firstColor) {
                             firstColor.classList.add('active');
@@ -6571,7 +7715,6 @@
                         mwClearBg.style.display = 'inline-block';
                     }
                 }
-                // 同时更新写信入口卡片
                 if (mailWriteCard) {
                     if (mwBgData) {
                         mailWriteCard.style.backgroundImage = 'url(' + mwBgData + ')';
@@ -6643,7 +7786,7 @@
                 }
                 renderMoments();
                 if (momentsSettings.visitorRecord !== false) {
-                    const visitorName = settings.sinkName || '沉舟';
+                    const visitorName = settings.sinkName || '梦角';
                     const visitorAvatar = settings.sinkAvatar || '';
                     addVisitor('sink', visitorName, visitorAvatar);
                 }
@@ -6681,7 +7824,7 @@
             let notifTimer = null;
 
             function showDesktopNotif(sender, text, avatar) {
-                notifSender.textContent = sender || '沉舟';
+                notifSender.textContent = sender || '梦角';
                 notifText.textContent = text || '新消息';
                 if (avatar) { notifAvatar.src = avatar; } else { notifAvatar.src = settings.sinkAvatar || ''; }
                 desktopNotif.classList.add('visible');
@@ -6721,7 +7864,6 @@
             let isPlaying = false;
             let musicControlTimer = null;
             let windowVisible = false;
-            let playlistVisible = false;
             let isDragging = false;
             let isMiniMode = false;
             let musicLogs = [];
@@ -6838,7 +7980,8 @@
             const styleBtn = document.getElementById('styleBtn');
             const styleModal = document.getElementById('styleModal');
             const closeStyle = document.getElementById('closeStyle');
-            const themeStyleOptions = document.getElementById('themeStyleOptions');
+            const modeOptions = document.getElementById('modeOptions');
+            const themeColorOptions = document.getElementById('themeColorOptions');
             const bubbleStyleOptions = document.getElementById('bubbleStyleOptions');
             const bubbleOpacitySlider = document.getElementById('bubbleOpacitySlider');
             const bubbleOpacityValue = document.getElementById('bubbleOpacityValue');
@@ -6881,14 +8024,20 @@
             const winPrevBtn = document.getElementById('winPrevBtn');
             const winNextBtn = document.getElementById('winNextBtn');
             const winListToggle = document.getElementById('winListToggle');
-            const winPlaylistContainer = document.getElementById('winPlaylistContainer');
-            const winPlaylist = document.getElementById('winPlaylist');
-            const winListCount = document.getElementById('winListCount');
             const winImportBtn = document.getElementById('winImportBtn');
-            const winFileBtn = document.getElementById('winFileBtn');
             const winFileInput = document.getElementById('winFileInput');
-            const winCoverBtn = document.getElementById('winCoverBtn');
             const winCoverInput = document.getElementById('winCoverInput');
+
+            // 播放列表弹窗
+            const playlistPopupOverlay = document.getElementById('playlistPopupOverlay');
+            const playlistPopupList = document.getElementById('playlistPopupList');
+            const playlistPopupClose = document.getElementById('playlistPopupClose');
+
+            // 导入弹窗
+            const importPopupOverlay = document.getElementById('importPopupOverlay');
+            const importPopupClose = document.getElementById('importPopupClose');
+            const importLinkOption = document.getElementById('importLinkOption');
+            const importFileOption = document.getElementById('importFileOption');
 
             const contextMenu = document.getElementById('contextMenu');
             const menuReply = document.getElementById('menuReply');
@@ -6905,7 +8054,7 @@
             // =========================================================
             // 常量
             // =========================================================
-            const DEFAULT_SINK_NAME = '沉舟';
+            const DEFAULT_SINK_NAME = '梦角';
             const MOODS = ['欣喜', '喜欢', '开心', '激动', '伤心', '气愤', '沉默', '疑惑',
                 '雀跃', '满足', '平静', '烦躁', '焦虑', '委屈', '失落', '惊喜',
                 '期待', '紧张', '害羞', '甜蜜', '感动', '温暖', '幸福', '愉快',
@@ -6985,395 +8134,49 @@
                 'round': '"ZCOOL XiaoWei", "PingFang SC", "Microsoft YaHei", sans-serif'
             };
 
+            // 只保留默认主题
             const THEMES = {
-                'default': '',
-                'blue': `
-                    .chat-header { background: linear-gradient(135deg, #eaf4ff 0%, #dcebff 100%) !important; border-bottom: 1px solid rgba(74,144,226,0.2) !important; box-shadow: 0 2px 12px rgba(74,144,226,0.08) !important; }
-                    .chat-input-area { background: #eaf4ff !important; border-top: 1px solid rgba(74,144,226,0.15) !important; }
-                    .chat-input-area textarea { background: #fff !important; border: 1.5px solid rgba(74,144,226,0.25) !important; border-radius: 20px !important; color: #2a3a52 !important; }
-                    .chat-input-area textarea:focus { border-color: #4a90e2 !important; box-shadow: 0 0 0 3px rgba(74,144,226,0.1) !important; }
-                    .chat-input-area .send-btn { background: linear-gradient(135deg, #7cb0e8, #4a90e2) !important; box-shadow: 0 4px 14px rgba(74,144,226,0.4) !important; border-radius: 14px !important; }
-                    .chat-messages { background-color: #f9fbff !important; }
-                    .chat-messages::before { background: rgba(249,251,255,0.6) !important; }
-                    .calendar-modal .cal-nav .cal-jump button { background: #4a90e2 !important; }
-                    .calendar-modal .cal-nav .cal-jump button:hover { background: #3a7ab8 !important; }
-                `,
-                'deepblue': `
-                    body { background-color: #12161f !important; }
-                    .app-container { background: #1a1f2b !important; }
-                    .chat-header { background: rgba(15,20,30,0.9) !important; backdrop-filter: blur(16px) !important; border-bottom: 1px solid rgba(212,175,55,0.3) !important; box-shadow: 0 4px 20px rgba(0,0,0,0.4) !important; color: #e2e8f0 !important; }
-                    .chat-header .header-name { color: #e2e8f0 !important; }
-                    .chat-header .header-status .status-line .value { color: #e2e8f0 !important; }
-                    .chat-header .header-status .status-line .value.mood { color: #d4af37 !important; }
-                    .chat-header .header-status .status-line.typing { color: #d4af37 !important; }
-                    .chat-input-area { background: rgba(33,40,55,0.8) !important; backdrop-filter: blur(14px) !important; border-top: 1px solid rgba(212,175,55,0.25) !important; }
-                    .chat-input-area textarea { background: rgba(18,23,33,0.7) !important; border: 1px solid rgba(212,175,55,0.25) !important; border-radius: 20px !important; color: #e2e8f0 !important; }
-                    .chat-input-area textarea::placeholder { color: #6e7a8c !important; }
-                    .chat-input-area textarea:focus { border-color: #d4af37 !important; box-shadow: 0 0 0 3px rgba(212,175,55,0.15) !important; }
-                    .chat-input-area .send-btn { background: linear-gradient(135deg, #5e81ac, #3b5998) !important; border: 1px solid rgba(212,175,55,0.4) !important; box-shadow: 0 4px 14px rgba(212,175,55,0.25) !important; border-radius: 14px !important; }
-                    .chat-messages { background: rgba(26,31,43,0.65) !important; }
-                    .chat-messages::before { background: rgba(26,31,43,0.4) !important; }
-                    .message-wrapper.other .message-bubble { background: rgba(33,40,55,0.65) !important; color: #e2e8f0 !important; border: 1px solid rgba(212,175,55,0.15) !important; }
-                    .message-wrapper.self .message-bubble { background: linear-gradient(135deg, #5e81ac, #3b5998) !important; color: #f0e6c5 !important; border: 1px solid rgba(212,175,55,0.3) !important; }
-                    .message-divider span { background: rgba(33,40,55,0.65) !important; color: #8f9bb3 !important; }
-                    .message-divider::before, .message-divider::after { background: rgba(212,175,55,0.2) !important; }
-                    .settings-panel { background: rgba(33,40,55,0.85) !important; backdrop-filter: blur(20px) !important; border: 1px solid rgba(212,175,55,0.25) !important; color: #e2e8f0 !important; }
-                    .settings-panel .settings-header h3 { color: #e2e8f0 !important; }
-                    .settings-panel .settings-group label { color: #8f9bb3 !important; }
-                    .settings-panel .settings-input { background: rgba(18,23,33,0.7) !important; color: #e2e8f0 !important; border-color: rgba(212,175,55,0.25) !important; }
-                    .settings-panel .settings-input:focus { border-color: #d4af37 !important; }
-                    .settings-panel .settings-close { background: rgba(33,40,55,0.7) !important; color: #8f9bb3 !important; }
-                    .settings-panel .settings-close:hover { background: rgba(212,175,55,0.2) !important; }
-                    .settings-panel .settings-danger .danger-btn { border-color: rgba(212,175,55,0.3) !important; color: #d4af37 !important; }
-                    .settings-panel .settings-danger .danger-btn:hover { background: rgba(212,175,55,0.15) !important; }
-                    .settings-panel .settings-data .data-btn { color: #8f9bb3 !important; border-color: rgba(212,175,55,0.2) !important; }
-                    .settings-panel .settings-data .data-btn.primary { background: #5e81ac !important; color: #fff !important; border-color: #5e81ac !important; }
-                    .settings-panel .toggle-switch { background: rgba(212,175,55,0.3) !important; }
-                    .settings-panel .toggle-switch.active { background: #d4af37 !important; }
-                    .settings-panel .range-row input[type="number"] { background: rgba(18,23,33,0.7) !important; color: #e2e8f0 !important; border-color: rgba(212,175,55,0.25) !important; }
-                    .settings-panel .range-row input[type="number"]:focus { border-color: #d4af37 !important; }
-                    .settings-panel .sound-select-row select { background: rgba(18,23,33,0.7) !important; color: #e2e8f0 !important; border-color: rgba(212,175,55,0.25) !important; }
-                    .settings-panel .sound-select-row .preview-btn { background: rgba(33,40,55,0.6) !important; color: #8f9bb3 !important; border-color: rgba(212,175,55,0.2) !important; }
-                    .settings-panel .sound-select-row .preview-btn:hover { background: rgba(212,175,55,0.2) !important; }
-                    .wordcard-panel { background: rgba(33,40,55,0.85) !important; backdrop-filter: blur(20px) !important; border: 1px solid rgba(212,175,55,0.25) !important; color: #e2e8f0 !important; }
-                    .wordcard-panel .wc-header h3 { color: #e2e8f0 !important; }
-                    .wordcard-panel .wc-header .wc-close { background: rgba(33,40,55,0.7) !important; color: #8f9bb3 !important; }
-                    .wordcard-panel .wc-header .wc-close:hover { background: rgba(212,175,55,0.2) !important; }
-                    .wordcard-panel .wc-tabs .tab-btn { color: #8f9bb3 !important; }
-                    .wordcard-panel .wc-tabs .tab-btn.active { background: rgba(212,175,55,0.2) !important; color: #d4af37 !important; }
-                    .wordcard-panel .wc-tabs .tab-btn.add-group { color: #d4af37 !important; border-color: rgba(212,175,55,0.3) !important; }
-                    .wordcard-panel .wc-toolbar .wc-search { background: rgba(18,23,33,0.7) !important; color: #e2e8f0 !important; border-color: rgba(212,175,55,0.25) !important; }
-                    .wordcard-panel .wc-toolbar .wc-search::placeholder { color: #5a6a7a !important; }
-                    .wordcard-panel .wc-toolbar .wc-btn { color: #8f9bb3 !important; border-color: rgba(212,175,55,0.2) !important; }
-                    .wordcard-panel .wc-toolbar .wc-btn:hover { background: rgba(212,175,55,0.15) !important; }
-                    .wordcard-panel .wc-toolbar .wc-btn.primary { background: #5e81ac !important; color: #fff !important; border-color: #5e81ac !important; }
-                    .wordcard-panel .wc-toolbar .wc-btn.danger { color: #d4af37 !important; border-color: rgba(212,175,55,0.3) !important; }
-                    .wordcard-panel .wc-list .wc-item { border-bottom-color: rgba(212,175,55,0.08) !important; }
-                    .wordcard-panel .wc-list .wc-item:hover { background: rgba(212,175,55,0.05) !important; }
-                    .wordcard-panel .wc-list .wc-item .wc-text { color: #e2e8f0 !important; }
-                    .wordcard-panel .wc-list .wc-item .wc-check { border-color: rgba(212,175,55,0.3) !important; }
-                    .wordcard-panel .wc-list .wc-item .wc-check.checked { background: #d4af37 !important; border-color: #d4af37 !important; }
-                    .wordcard-panel .wc-list .wc-empty { color: #8f9bb3 !important; }
-                    .wc-batch-modal { background: rgba(33,40,55,0.92) !important; color: #e2e8f0 !important; border: 1px solid rgba(212,175,55,0.2) !important; }
-                    .wc-batch-modal .batch-header h4 { color: #e2e8f0 !important; }
-                    .wc-batch-modal .batch-header .batch-close { color: #8f9bb3 !important; }
-                    .wc-batch-modal .batch-body textarea { background: rgba(18,23,33,0.7) !important; color: #e2e8f0 !important; border-color: rgba(212,175,55,0.25) !important; }
-                    .wc-batch-modal .batch-body textarea::placeholder { color: #5a6a7a !important; }
-                    .wc-batch-modal .batch-body .batch-info { color: #8f9bb3 !important; }
-                    .wc-batch-modal .batch-footer .b-btn { color: #8f9bb3 !important; border-color: rgba(212,175,55,0.2) !important; }
-                    .wc-batch-modal .batch-footer .b-btn.primary { background: #5e81ac !important; color: #fff !important; border-color: #5e81ac !important; }
-                    .calendar-modal .cal-panel { background: rgba(26,31,43,0.92) !important; color: #e2e8f0 !important; border-color: rgba(212,175,55,0.2) !important; }
-                    .calendar-modal .cal-panel .cal-header h3 { color: #e2e8f0 !important; }
-                    .calendar-modal .cal-panel .cal-header .close-cal { color: #8f9bb3 !important; }
-                    .calendar-modal .cal-panel .cal-header .close-cal:hover { background: rgba(212,175,55,0.2) !important; }
-                    .calendar-modal .cal-panel .cal-nav .cal-month-year { color: #e2e8f0 !important; }
-                    .calendar-modal .cal-panel .cal-nav .cal-arrow { color: #8f9bb3 !important; }
-                    .calendar-modal .cal-panel .cal-nav .cal-jump input, .calendar-modal .cal-panel .cal-nav .cal-jump select { background: rgba(18,23,33,0.7) !important; color: #e2e8f0 !important; border-color: rgba(212,175,55,0.25) !important; }
-                    .calendar-modal .cal-panel .cal-nav .cal-jump button { background: #5e81ac !important; color: #fff !important; }
-                    .calendar-modal .cal-panel .cal-nav .cal-jump button:hover { background: #4a6d94 !important; }
-                    .calendar-modal .cal-panel .cal-weekdays { color: #8f9bb3 !important; }
-                    .calendar-modal .cal-panel .cal-days .cal-day { color: #e2e8f0 !important; }
-                    .calendar-modal .cal-panel .cal-days .cal-day.other-month { color: #5a6a7a !important; }
-                    .calendar-modal .cal-panel .cal-days .cal-day.today { background: #5e81ac !important; color: #fff !important; }
-                    .calendar-modal .cal-panel .cal-days .cal-day.selected { background: rgba(212,175,55,0.2) !important; }
-                    .calendar-modal .cal-panel .cal-event-container .cal-event-tabs .tab-btn { color: #8f9bb3 !important; }
-                    .calendar-modal .cal-panel .cal-event-container .cal-event-tabs .tab-btn.active { background: rgba(212,175,55,0.2) !important; color: #d4af37 !important; }
-                    .calendar-modal .cal-panel .cal-event-detail { background: rgba(33,40,55,0.5) !important; border-color: rgba(212,175,55,0.15) !important; }
-                    .calendar-modal .cal-panel .cal-event-detail .detail-date { color: #e2e8f0 !important; }
-                    .calendar-modal .cal-panel .cal-event-detail .detail-list .detail-item { color: #e2e8f0 !important; background: rgba(33,40,55,0.5) !important; }
-                    .calendar-modal .cal-panel .cal-event-detail .detail-add input, .calendar-modal .cal-panel .cal-event-detail .detail-add select { background: rgba(18,23,33,0.7) !important; color: #e2e8f0 !important; border-color: rgba(212,175,55,0.25) !important; }
-                    .calendar-modal .cal-panel .cal-event-detail .detail-add .add-event-btn { background: #5e81ac !important; }
-                    .calendar-modal .cal-panel .cal-all-events .all-event-group .group-title { color: #8f9bb3 !important; }
-                    .calendar-modal .cal-panel .cal-all-events .all-event-group .group-item { color: #e2e8f0 !important; background: rgba(33,40,55,0.4) !important; }
-                    .calendar-modal .cal-panel .cal-all-events .all-event-group .group-item .event-info .event-date { color: #8f9bb3 !important; }
-                    .modal-panel { background: rgba(26,31,43,0.92) !important; color: #e2e8f0 !important; border-top-color: rgba(212,175,55,0.2) !important; }
-                    .modal-panel .modal-header h3 { color: #e2e8f0 !important; }
-                    .modal-panel .modal-header .close-modal { color: #8f9bb3 !important; }
-                    .modal-panel .modal-header .close-modal:hover { background: rgba(212,175,55,0.2) !important; }
-                    .modal-panel .style-group label { color: #8f9bb3 !important; }
-                    .modal-panel .style-options .opt { color: #8f9bb3 !important; border-color: rgba(212,175,55,0.2) !important; }
-                    .modal-panel .style-options .opt.active { background: #5e81ac !important; color: #fff !important; border-color: #d4af37 !important; }
-                    .modal-panel .style-slider input[type="range"] { background: rgba(212,175,55,0.2) !important; }
-                    .modal-panel .style-slider input[type="range"]::-webkit-slider-thumb { background: #d4af37 !important; }
-                    .modal-panel .font-options .font-opt { color: #8f9bb3 !important; border-color: rgba(212,175,55,0.2) !important; }
-                    .modal-panel .font-options .font-opt.active { background: #5e81ac !important; color: #fff !important; border-color: #d4af37 !important; }
-                    .music-floating-window { background: rgba(26,31,43,0.94) !important; border-color: rgba(212,175,55,0.2) !important; }
-                    .music-floating-window .song-title { color: #e2e8f0 !important; }
-                    .music-floating-window .song-artist { color: #8f9bb3 !important; }
-                    .music-floating-window .time-label { color: #8f9bb3 !important; }
-                    .music-floating-window .ctrl-btn { color: #e2e8f0 !important; }
-                    .music-floating-window .ctrl-btn:hover { background: rgba(212,175,55,0.15) !important; }
-                    .music-floating-window .ctrl-btn.play-btn { background: #5e81ac !important; color: #fff !important; }
-                    .music-floating-window .ctrl-btn.play-btn:hover { background: #4a6d94 !important; }
-                    .music-floating-window .progress-bar::-webkit-slider-thumb { background: #d4af37 !important; }
-                    .music-floating-window .progress-bar { background: rgba(212,175,55,0.2) !important; }
-                    .music-floating-window .close-window-btn { color: #8f9bb3 !important; }
-                    .music-floating-window .close-window-btn:hover { background: rgba(212,175,55,0.2) !important; }
-                    .music-floating-window .mini-tools .tool-btn { color: #8f9bb3 !important; background: rgba(33,40,55,0.6) !important; }
-                    .music-floating-window .mini-tools .tool-btn:hover { background: rgba(212,175,55,0.2) !important; }
-                    .music-floating-window .playlist-item { color: #e2e8f0 !important; }
-                    .music-floating-window .playlist-item:hover { background: rgba(212,175,55,0.1) !important; }
-                    .music-floating-window .playlist-item.active { background: rgba(212,175,55,0.2) !important; }
-                    .music-floating-window .window-header .drag-handle { background: rgba(255,255,255,0.15); }
-                    .emoji-panel { background: rgba(26,31,43,0.92) !important; border-color: rgba(212,175,55,0.2) !important; color: #e2e8f0 !important; }
-                    .emoji-panel .emoji-item { background: rgba(33,40,55,0.6) !important; }
-                    .emoji-panel .emoji-upload { border-color: rgba(212,175,55,0.2) !important; color: #8f9bb3 !important; }
-                    .emoji-panel .emoji-empty { color: #8f9bb3 !important; }
-                    .call-mini { background: rgba(26,31,43,0.92) !important; border-color: rgba(212,175,55,0.2) !important; }
-                    .call-overlay .call-actions .call-btn.minimize { background: rgba(212,175,55,0.2) !important; color: #d4af37 !important; }
-                    .desktop-page::before { background: rgba(26,31,43,0.2) !important; }
-                    .desktop-nav { background: rgba(0,0,0,0.3) !important; }
-                    .desktop-text { background: rgba(0,0,0,0.15) !important; color: #e2e8f0 !important; }
-                    .desktop-time { color: #e2e8f0 !important; }
-                    .desktop-date { color: rgba(255,255,255,0.85) !important; }
-                    .desktop-notification { background: rgba(33,40,55,0.92) !important; color: #e2e8f0 !important; border-color: rgba(212,175,55,0.2) !important; }
-                    .desktop-notification .notif-body .notif-sender { color: #e2e8f0 !important; }
-                    .desktop-notification .notif-body .notif-text { color: #8f9bb3 !important; }
-                    .desktop-notification .notif-close { color: #8f9bb3 !important; }
-                    .desktop-nav .nav-item .nav-label { color: rgba(255,255,255,0.6) !important; }
-                    .desktop-nav .nav-item.active .nav-label { color: #fff !important; }
-                `,
-                'glass': `
-                    .chat-header { background: rgba(255,255,255,0.20) !important; backdrop-filter: none !important; border-bottom: 1px solid rgba(255,255,255,0.6) !important; color: #1f1f2b !important; }
-                    .chat-input-area { background: transparent !important; border-top: none !important; }
-                    .chat-input-area textarea { background: rgba(255,255,255,0.30) !important; backdrop-filter: blur(8px) !important; border: 1px solid rgba(255,255,255,0.6) !important; border-radius: 30px !important; color: #1f1f2b !important; }
-                    .chat-input-area .send-btn { background: rgba(255,255,255,0.25) !important; backdrop-filter: blur(10px) !important; border: 1px solid rgba(255,255,255,0.6) !important; border-radius: 50% !important; color: #3a3a4a !important; box-shadow: 0 2px 10px rgba(0,0,0,0.05) !important; }
-                    .chat-input-area .send-btn svg { fill: #3a3a4a !important; }
-                    .message-wrapper.self .message-bubble { background: rgba(255,255,255,0.25) !important; backdrop-filter: blur(10px) !important; border: 1px solid rgba(255,255,255,0.6) !important; color: #1f1f2b !important; }
-                    .message-wrapper.other .message-bubble { background: rgba(255,255,255,0.15) !important; backdrop-filter: blur(10px) !important; border: 1px solid rgba(255,255,255,0.4) !important; color: #1f1f2b !important; }
-                    .chat-messages::before { background: rgba(255,255,255,0.2) !important; }
-                    .settings-panel { background: rgba(255,255,255,0.85) !important; backdrop-filter: blur(20px) !important; }
-                    .wordcard-panel { background: rgba(255,255,255,0.85) !important; backdrop-filter: blur(20px) !important; }
-                    .calendar-modal .cal-panel { background: rgba(255,255,255,0.85) !important; backdrop-filter: blur(20px) !important; }
-                    .modal-panel { background: rgba(255,255,255,0.85) !important; backdrop-filter: blur(20px) !important; }
-                    .music-floating-window { background: rgba(255,255,255,0.85) !important; backdrop-filter: blur(20px) !important; }
-                    .emoji-panel { background: rgba(255,255,255,0.85) !important; backdrop-filter: blur(20px) !important; }
-                    .wc-batch-modal { background: rgba(255,255,255,0.85) !important; backdrop-filter: blur(20px) !important; }
-                    .call-mini { background: rgba(255,255,255,0.85) !important; backdrop-filter: blur(20px) !important; }
-                    .call-overlay { background: rgba(0,0,0,0.4) !important; backdrop-filter: blur(12px) !important; }
-                    .desktop-page::before { background: rgba(255,255,255,0.2) !important; }
-                    .desktop-nav { background: rgba(255,255,255,0.15) !important; backdrop-filter: blur(16px) !important; }
-                    .desktop-text { background: rgba(255,255,255,0.15) !important; }
-                    .desktop-notification { background: rgba(255,255,255,0.85) !important; }
-                `,
-                'glass2': `
-                    .chat-header { background: rgba(255,255,255,0.20) !important; border-bottom: 1px solid rgba(255,255,255,0.6) !important; color: #1f1f2b !important; }
-                    .chat-input-area { background: transparent !important; border-top: none !important; }
-                    .chat-input-area textarea { background: rgba(255,255,255,0.30) !important; backdrop-filter: blur(8px) !important; border: 1px solid rgba(255,255,255,0.6) !important; border-radius: 30px !important; color: #1f1f2b !important; }
-                    .chat-input-area .send-btn { background: rgba(255,255,255,0.25) !important; backdrop-filter: blur(10px) !important; border: 1px solid rgba(255,255,255,0.6) !important; border-radius: 50% !important; color: #3a3a4a !important; box-shadow: 0 2px 10px rgba(0,0,0,0.05) !important; }
-                    .chat-input-area .send-btn svg { fill: #3a3a4a !important; }
-                    .message-wrapper.self .message-bubble { background: rgba(255,255,255,0.25) !important; backdrop-filter: blur(10px) !important; border: 1px solid rgba(255,255,255,0.6) !important; color: #1f1f2b !important; }
-                    .message-wrapper.other .message-bubble { background: rgba(255,255,255,0.15) !important; backdrop-filter: blur(10px) !important; border: 1px solid rgba(255,255,255,0.4) !important; color: #1f1f2b !important; }
-                    .chat-messages::before { background: rgba(255,255,255,0.2) !important; }
-                    .settings-panel { background: rgba(255,255,255,0.85) !important; backdrop-filter: blur(20px) !important; }
-                    .wordcard-panel { background: rgba(255,255,255,0.85) !important; backdrop-filter: blur(20px) !important; }
-                    .calendar-modal .cal-panel { background: rgba(255,255,255,0.85) !important; backdrop-filter: blur(20px) !important; }
-                    .modal-panel { background: rgba(255,255,255,0.85) !important; backdrop-filter: blur(20px) !important; }
-                    .music-floating-window { background: rgba(255,255,255,0.85) !important; backdrop-filter: blur(20px) !important; }
-                    .emoji-panel { background: rgba(255,255,255,0.85) !important; backdrop-filter: blur(20px) !important; }
-                    .wc-batch-modal { background: rgba(255,255,255,0.85) !important; backdrop-filter: blur(20px) !important; }
-                    .call-mini { background: rgba(255,255,255,0.85) !important; backdrop-filter: blur(20px) !important; }
-                    .call-overlay { background: rgba(0,0,0,0.4) !important; backdrop-filter: blur(12px) !important; }
-                    .desktop-page::before { background: rgba(255,255,255,0.2) !important; }
-                    .desktop-nav { background: rgba(255,255,255,0.15) !important; backdrop-filter: blur(16px) !important; }
-                    .desktop-text { background: rgba(255,255,255,0.15) !important; }
-                    .desktop-notification { background: rgba(255,255,255,0.85) !important; }
-                `
+                'default': ''
             };
 
+            // 气泡样式映射 — 对应新增的6种色卡样式
             const BUBBLE_STYLES = {
                 'default': '',
-                'transparent': `
-                    .message-wrapper.self .message-bubble, .message-wrapper.other .message-bubble {
-                        background: linear-gradient(135deg, rgba(255,255,255,0.4), rgba(255,255,255,0.1)) !important;
-                        backdrop-filter: blur(10px) !important;
-                        -webkit-backdrop-filter: blur(10px) !important;
-                        border: 1px solid rgba(255,255,255,0.4) !important;
-                        border-top: 1px solid rgba(255,255,255,0.6) !important;
-                        border-left: 1px solid rgba(255,255,255,0.6) !important;
-                        box-shadow: 0 8px 32px 0 rgba(31,38,135,0.1) !important;
-                        color: #333333 !important;
-                        background-color: transparent !important;
-                    }
-                    .message-wrapper.self .message-bubble { border-radius: 20px 20px 5px 20px !important; }
-                    .message-wrapper.other .message-bubble { border-radius: 20px 20px 20px 5px !important; }
-                `,
-                'pink': `
-                    .message-wrapper.self .message-bubble, .message-wrapper.other .message-bubble {
-                        border-radius: 28px !important;
-                        box-shadow: 0 12px 24px rgba(255,170,200,0.25), 0 4px 8px rgba(255,255,255,0.8) inset !important;
-                        overflow: visible !important;
-                        font-weight: 400 !important;
-                        backdrop-filter: blur(2px) !important;
-                        border: 1px solid rgba(255,255,255,0.8) !important;
-                        position: relative !important;
-                        padding: 12px 16px !important;
-                    }
-                    .message-wrapper.other .message-bubble {
-                        background: linear-gradient(135deg, #fff2f7 0%, #ffe4ed 100%) !important;
-                        color: #c47a92 !important;
-                        border: 1px solid rgba(255,220,235,0.6) !important;
-                        box-shadow: 0 12px 24px rgba(255,180,210,0.2), 0 4px 8px #ffffff inset !important;
-                    }
-                    .message-wrapper.self .message-bubble {
-                        background: linear-gradient(135deg, #ffd3e0 0%, #ffb8cf 100%) !important;
-                        color: #ffffff !important;
-                        border: 1px solid rgba(255,240,250,0.9) !important;
-                        box-shadow: 0 12px 24px rgba(255,140,180,0.3), 0 4px 8px #ffeef2 inset !important;
-                    }
-                `,
-                'misty': `
-                    .message-wrapper.self .message-bubble, .message-wrapper.other .message-bubble {
-                        background: rgba(110,130,150,0.2) !important;
-                        border: 1px solid rgba(255,255,255,0.3) !important;
-                        color: #1a365d !important;
-                        padding: 12px 16px !important;
-                        border-radius: 18px !important;
-                        backdrop-filter: blur(10px) !important;
-                        -webkit-backdrop-filter: blur(10px) !important;
-                        box-shadow: 0 8px 20px rgba(0,0,0,0.08) !important;
-                    }
-                    .message-wrapper.self .message-bubble { border-radius: 18px 6px 18px 18px !important; margin-left: auto !important; }
-                    .message-wrapper.other .message-bubble { border-radius: 6px 18px 18px 18px !important; margin-right: auto !important; }
-                `,
-                'qq': `
-                    .message-wrapper.self .message-bubble {
-                        background-color: #4DA8FF !important;
-                        border-radius: 18px 4px 18px 18px !important;
-                        padding: 12px 16px !important;
-                        color: white !important;
-                        border: 1px solid rgba(255,255,255,0.15) !important;
-                        box-shadow: 0 2px 5px rgba(0,0,0,0.1) !important;
-                    }
-                    .message-wrapper.other .message-bubble {
-                        background-color: white !important;
-                        border-radius: 4px 18px 18px 18px !important;
-                        padding: 12px 16px !important;
-                        color: #333 !important;
-                        border: 1px solid #E5E5E5 !important;
-                        box-shadow: 0 2px 5px rgba(0,0,0,0.1) !important;
-                    }
-                    .message-wrapper.self .message-bubble::before {
-                        content: ''; position: absolute; bottom: 0; right: -8px;
-                        width: 0; height: 0;
-                        border-style: solid;
-                        border-width: 8px 0 0 8px;
-                        border-color: transparent transparent transparent #4DA8FF;
-                    }
-                    .message-wrapper.other .message-bubble::before {
-                        content: ''; position: absolute; bottom: 0; left: -8px;
-                        width: 0; height: 0;
-                        border-style: solid;
-                        border-width: 0 8px 8px 0;
-                        border-color: transparent #E5E5E5 transparent transparent;
-                    }
-                    .message-wrapper.other .message-bubble::after {
-                        content: ''; position: absolute; bottom: 1px; left: -7px;
-                        width: 0; height: 0;
-                        border-style: solid;
-                        border-width: 0 7px 7px 0;
-                        border-color: transparent white transparent transparent;
-                    }
-                `,
-                'frost': `
-                    .message-wrapper.self .message-bubble, .message-wrapper.other .message-bubble {
-                        border-radius: 20px !important;
-                        border: none !important;
-                        backdrop-filter: blur(12px) saturate(120%) !important;
-                        -webkit-backdrop-filter: blur(12px) saturate(120%) !important;
-                        padding: 14px 18px !important;
-                        overflow: hidden !important;
-                    }
-                    .message-wrapper.other .message-bubble {
-                        background-color: rgba(255,255,255,0.3) !important;
-                        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='rgba(100,180,255,0.4)' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M12 2v20m10-10H2m15.536-7.071L5.464 19.464m13.072 0L5.464 4.536'/%3E%3C/svg%3E"), linear-gradient(135deg, rgba(255,255,255,0.6) 0%, rgba(200,230,255,0.1) 100%) !important;
-                        background-position: top 6px left 6px, center !important;
-                        background-size: 18px 18px, cover !important;
-                        background-repeat: no-repeat, no-repeat !important;
-                        color: #005a9e !important;
-                        box-shadow: 0 0 16px rgba(150,210,255,0.6), inset 0 0 20px rgba(255,255,255,0.7), inset 1px 1px 3px rgba(255,255,255,0.6) !important;
-                    }
-                    .message-wrapper.self .message-bubble {
-                        background-color: rgba(60,160,255,0.3) !important;
-                        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='rgba(255,255,255,0.5)' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M12 2v20m10-10H2m15.536-7.071L5.464 19.464m13.072 0L5.464 4.536'/%3E%3C/svg%3E"), linear-gradient(135deg, rgba(100,190,255,0.5) 0%, rgba(0,120,255,0.1) 100%) !important;
-                        background-position: top 6px right 6px, center !important;
-                        background-size: 18px 18px, cover !important;
-                        background-repeat: no-repeat, no-repeat !important;
-                        color: #ffffff !important;
-                        box-shadow: 0 0 18px rgba(80,180,255,0.7), inset 0 0 20px rgba(255,255,255,0.3), inset 1px 1px 3px rgba(255,255,255,0.4) !important;
-                    }
-                `,
-                'black': `
-                    .message-wrapper.self .message-bubble, .message-wrapper.other .message-bubble {
-                        position: relative !important;
-                        background: transparent !important;
-                        border: none !important;
-                        border-radius: 0 !important;
-                        box-shadow: none !important;
-                        backdrop-filter: none !important;
-                        -webkit-backdrop-filter: none !important;
-                        padding: 8px 10px 8px 14px !important;
-                        z-index: 1 !important;
-                        width: fit-content !important;
-                        max-width: 280px !important;
-                    }
-                    .message-wrapper.other .message-bubble { color: #000000 !important; }
-                    .message-wrapper.self .message-bubble { color: #fff !important; }
-                    .message-wrapper.other .message-bubble::before {
-                        content: '' !important; position: absolute !important; top: 0 !important; left: 0 !important; right: 0 !important; bottom: 0 !important; z-index: -1 !important;
-                        border-style: solid !important; border-image-repeat: repeat !important;
-                        border-image-source: url('https://img.heliar.top/file/1771910352140_IMG_5865.png') !important;
-                        border-image-slice: 373 537 173 482 fill !important;
-                        border-image-width: 21px 30px 10px 27px !important;
-                        transform: scaleX(-1) !important;
-                        pointer-events: none;
-                    }
-                    .message-wrapper.self .message-bubble::before {
-                        content: '' !important; position: absolute !important; top: 0 !important; left: 0 !important; right: 0 !important; bottom: 0 !important; z-index: -1 !important;
-                        border-style: solid !important; border-image-repeat: repeat !important;
-                        border-image-source: url('https://img.heliar.top/file/1771910347831_IMG_5864.png') !important;
-                        border-image-slice: 391 495 132 523 fill !important;
-                        border-image-width: 22px 28px 7px 29px !important;
-                        pointer-events: none;
-                    }
-                `,
-                'imessage': `
-                    .message-wrapper.self .message-bubble, .message-wrapper.other .message-bubble {
-                        box-shadow: none !important; border-width: 0 !important; font-weight: 500 !important;
-                        position: relative !important; overflow: visible !important;
-                        padding: 7px 13px !important; line-height: 1.3 !important; word-break: break-word !important;
-                        border-radius: 18px !important; box-shadow: 0 2px 3px rgba(0,0,0,0.1) !important;
-                    }
-                    .message-wrapper.other .message-bubble {
-                        background: #D4D4D4 !important; border-color: transparent !important; color: #000 !important;
-                        border-radius: 24px 24px 24px 4px !important; padding: 8px 16px !important;
-                        box-shadow: 0 4px 8px rgba(0,0,0,0.15) !important;
-                    }
-                    .message-wrapper.self .message-bubble {
-                        background: #1e97f3 !important; border-color: transparent !important; color: #fff !important;
-                        border-radius: 24px 24px 4px 24px !important; padding: 8px 16px !important;
-                        box-shadow: 0 4px 8px rgba(30,151,243,0.3) !important;
-                    }
-                    .message-wrapper.self .message-bubble::after {
-                        content: '' !important; position: absolute !important;
-                        bottom: -3.9px !important; right: -19.4px !important;
-                        width: 30px !important; height: 15px !important;
-                        background-image: url('https://files.catbox.moe/z6big3.png') !important;
-                        background-size: contain !important; background-repeat: no-repeat !important;
-                        filter: drop-shadow(5.2px 4.1px 5px rgba(30,151,243,0.4)) !important;
-                        z-index: 0 !important;
-                    }
-                    .message-wrapper.other .message-bubble::after {
-                        content: '' !important; position: absolute !important;
-                        bottom: -3.9px !important; left: -6.6px !important;
-                        width: 30px !important; height: 15px !important;
-                        background-image: url('https://files.catbox.moe/qzxtjm.png') !important;
-                        background-size: contain !important; background-repeat: no-repeat !important;
-                        filter: drop-shadow(-3px 5px 4px rgba(0,0,0,0.2)) !important;
-                        z-index: 0 !important;
-                    }
-                `
+                'summer': '.bubble-summer .message-wrapper.self .message-bubble { background:#edbba2; color:#000000; border:2px solid #9db0c9; border-bottom-right-radius:4px; } .bubble-summer .message-wrapper.other .message-bubble { background:#c6e2ec; color:#000000; border:2px solid #ecaac; border-bottom-left-radius:4px; }',
+                'zhuang': '.bubble-zhuang .message-wrapper.self .message-bubble { background:#ecbeb7; color:#000000; border:2px solid #f9ecd1; border-bottom-right-radius:4px; } .bubble-zhuang .message-wrapper.other .message-bubble { background:#bdb7df; color:#000000; border:2px solid #c5cfed; border-bottom-left-radius:4px; }',
+                'winter': '.bubble-winter .message-wrapper.self .message-bubble { background:#c0c2db; color:#000000; border:2px solid #dbe6e8; border-bottom-right-radius:4px; } .bubble-winter .message-wrapper.other .message-bubble { background:#ebebeb; color:#000000; border:2px solid #aed3dc; border-bottom-left-radius:4px; }',
+                'sea': '.bubble-sea .message-wrapper.self .message-bubble { background:#8ba3c8; color:#000000; border:2px solid #e2dbdf; border-bottom-right-radius:4px; } .bubble-sea .message-wrapper.other .message-bubble { background:#f8bfd0; color:#000000; border:2px solid #dfefdf; border-bottom-left-radius:4px; }',
+                'green': '.bubble-green .message-wrapper.self .message-bubble { background:#b2c6b7; color:#000000; border:2px solid #d6dfd9; border-bottom-right-radius:4px; } .bubble-green .message-wrapper.other .message-bubble { background:#d3debd; color:#000000; border:2px solid #6d9178; border-bottom-left-radius:4px; }',
+                'dream': '.bubble-dream .message-wrapper.self .message-bubble { background:#a8d9d0; color:#000000; border:2px solid #eba7a0; border-bottom-right-radius:4px; } .bubble-dream .message-wrapper.other .message-bubble { background:#f6e8e0; color:#000000; border:2px solid #e2a9b8; border-bottom-left-radius:4px; }'
             };
+
+            // =========================================================
+            // 主题模式与颜色
+            // =========================================================
+            let currentMode = 'day'; // 'day' or 'night'
+            let currentThemeColor = 'default'; // 'default', 'pink', 'blue', 'cyan', 'orange', 'purple', 'yellow'
+
+            function applyTheme() {
+                // 移除所有主题类
+                document.body.classList.remove('theme-day', 'theme-night', 'theme-pink', 'theme-blue', 'theme-cyan', 'theme-orange', 'theme-purple', 'theme-yellow');
+                // 应用模式
+                document.body.classList.add(currentMode === 'day' ? 'theme-day' : 'theme-night');
+                // 应用颜色（非默认）
+                if (currentThemeColor !== 'default') {
+                    document.body.classList.add('theme-' + currentThemeColor);
+                }
+                // 更新UI选项
+                document.querySelectorAll('#modeOptions .opt').forEach(el => {
+                    el.classList.toggle('active', el.dataset.value === currentMode);
+                });
+                document.querySelectorAll('#themeColorOptions .opt').forEach(el => {
+                    el.classList.toggle('active', el.dataset.value === currentThemeColor);
+                });
+                // 保存设置
+                settings.mode = currentMode;
+                settings.themeColor = currentThemeColor;
+                saveData();
+            }
 
             // =========================================================
             // 音效
@@ -7567,10 +8370,41 @@
                 saveData();
             }
 
+            // 更新全局备注名
+            function updateSinkName(newName) {
+                if (!newName || newName.trim() === '') return;
+                const name = newName.trim();
+                settings.sinkName = name;
+                // 更新所有显示梦角名字的地方
+                headerName.textContent = name;
+                // 更新桌面通知中的名字
+                notifSender.textContent = name;
+                // 更新通话相关
+                callName.textContent = name;
+                // 更新朋友圈中的梦角名字
+                moments.forEach(m => {
+                    if (m.userId === 'sink') {
+                        m.userName = name;
+                    }
+                });
+                // 更新信箱中的梦角相关
+                // 更新聊天消息中的梦角名字（未来消息会使用新名字）
+                // 更新朋友圈设置中的梦角名字
+                // 更新所有气泡中梦角名字
+                renderMessages();
+                renderMoments();
+                saveData();
+            }
+
             function applyStyles() {
                 const themeCSS = THEMES[settings.themeStyle] || '';
                 document.getElementById('themeStyles').textContent = themeCSS;
                 const bubbleCSS = BUBBLE_STYLES[settings.bubbleStyle] || '';
+                // 移除旧类，添加新类
+                document.body.classList.remove('bubble-summer', 'bubble-zhuang', 'bubble-winter', 'bubble-sea', 'bubble-green', 'bubble-dream');
+                if (settings.bubbleStyle && settings.bubbleStyle !== 'default') {
+                    document.body.classList.add('bubble-' + settings.bubbleStyle);
+                }
                 document.getElementById('bubbleStyleCSS').textContent = bubbleCSS;
                 const opacity = settings.bubbleOpacity || 1.0;
                 document.getElementById('bubbleOpacityStyle').textContent =
@@ -7592,7 +8426,10 @@
                     headerAvatarImg.src = '';
                     document.getElementById('headerAvatar').style.background = '#1a1a1a';
                 }
-                headerName.textContent = settings.sinkName || DEFAULT_SINK_NAME;
+                const displayName = settings.sinkName || DEFAULT_SINK_NAME;
+                headerName.textContent = displayName;
+                notifSender.textContent = displayName;
+                callName.textContent = displayName;
                 if (settings.myAvatar) {
                     myAvatarImg.src = settings.myAvatar;
                     myAvatarImg.style.display = 'block';
@@ -7676,7 +8513,6 @@
                     soundToggleLabel.textContent = '关闭';
                 }
                 soundStyleSelect.value = settings.soundStyle || 'soft';
-                // 同步朋友圈
                 momentsAvatarImg.src = settings.myAvatar || '';
                 momentsUserName.textContent = '我';
                 momentsMotto.textContent = momentsSettings.motto || '记录生活的点滴';
@@ -7688,6 +8524,14 @@
                 }
                 updateDesktopBadge();
                 updateMailBadge();
+                // 应用主题
+                currentMode = settings.mode || 'day';
+                currentThemeColor = settings.themeColor || 'default';
+                applyTheme();
+                // 字体选项同步
+                document.querySelectorAll('.font-opt').forEach(el => {
+                    el.classList.toggle('active', el.dataset.font === fontKey);
+                });
                 saveData();
             }
 
@@ -8334,7 +9178,7 @@
             }
 
             // =========================================================
-            // 音乐播放器（保留核心）
+            // 音乐播放器（核心逻辑）
             // =========================================================
             async function loadAudioFromDBAndPlay() {
                 if (playlist.length === 0) return;
@@ -8379,23 +9223,22 @@
             function updatePlayerUI() {
                 if (playlist.length === 0) {
                     windowSongName.textContent = '未播放';
-                    windowSongArtist.textContent = '沉舟 · 传讯';
+                    windowSongArtist.textContent = '梦角 · 传讯';
                     winPlayBtn.textContent = '▶';
                     winProgress.value = 0;
                     winCurrentTime.textContent = '0:00';
                     winDuration.textContent = '0:00';
-                    winListCount.textContent = '0';
                     headerMusicBadge.style.display = 'none';
                     discRecord.classList.remove('spinning');
                     discCoverImg.style.display = 'none';
                     discPlaceholder.style.display = 'block';
+                    renderPlaylistPopup();
                     return;
                 }
                 const current = playlist[currentIndex];
                 windowSongName.textContent = current.name || '未知歌曲';
-                windowSongArtist.textContent = '沉舟 · 传讯';
+                windowSongArtist.textContent = '梦角 · 传讯';
                 winPlayBtn.textContent = isPlaying ? '⏸' : '▶';
-                winListCount.textContent = playlist.length;
                 headerMusicBadge.textContent = playlist.length;
                 headerMusicBadge.style.display = 'flex';
                 if (isPlaying) {
@@ -8417,11 +9260,15 @@
                     winDuration.textContent = formatDuration(audioPlayer.duration);
                     winCurrentTime.textContent = formatDuration(audioPlayer.currentTime);
                 }
-                renderPlaylist();
+                renderPlaylistPopup();
             }
 
-            function renderPlaylist() {
-                winPlaylist.innerHTML = '';
+            function renderPlaylistPopup() {
+                playlistPopupList.innerHTML = '';
+                if (playlist.length === 0) {
+                    playlistPopupList.innerHTML = '<div class="popup-empty">列表为空，添加歌曲吧 ✨</div>';
+                    return;
+                }
                 playlist.forEach((item, idx) => {
                     const div = document.createElement('div');
                     div.className = 'playlist-item' + (idx === currentIndex ? ' active' : '');
@@ -8430,12 +9277,13 @@
                     div.addEventListener('click', function(e) {
                         if (e.target.classList.contains('remove-btn')) return;
                         playIndex(idx);
+                        closePlaylistPopup();
                     });
                     div.querySelector('.remove-btn').addEventListener('click', function(e) {
                         e.stopPropagation();
                         removeSong(idx);
                     });
-                    winPlaylist.appendChild(div);
+                    playlistPopupList.appendChild(div);
                 });
             }
 
@@ -8508,7 +9356,7 @@
                 playIndex((currentIndex + 1) % playlist.length);
                 const current = playlist[currentIndex];
                 if (current) {
-                    notifyInteraction('🎵 沉舟切歌了', '正在播放：' + (current.name || '未知歌曲'));
+                    notifyInteraction('🎵 梦角切歌了', '正在播放：' + (current.name || '未知歌曲'));
                 }
             }
 
@@ -8519,6 +9367,7 @@
                 let isFile = false;
                 let dbId = null;
                 let finalSrc = src;
+                // 如果是 data:audio 开头，存储到 IndexedDB
                 if (src && src.startsWith('data:audio')) {
                     isFile = true;
                     const parts = src.split(',');
@@ -8594,6 +9443,26 @@
             }
 
             // =========================================================
+            // 音乐弹窗控制
+            // =========================================================
+            function toggleImportPopup() {
+                importPopupOverlay.classList.toggle('active');
+            }
+
+            function closeImportPopup() {
+                importPopupOverlay.classList.remove('active');
+            }
+
+            function togglePlaylistPopup() {
+                playlistPopupOverlay.classList.toggle('active');
+                renderPlaylistPopup();
+            }
+
+            function closePlaylistPopup() {
+                playlistPopupOverlay.classList.remove('active');
+            }
+
+            // =========================================================
             // 聊天消息
             // =========================================================
             function addSystemMessage(content) {
@@ -8614,7 +9483,7 @@
                     if (Math.random() > 0.15) return;
                     const otherMsgs = messages.filter(m => m.sender === 'other');
                     if (otherMsgs.length === 0) return;
-                    const patReplies = ['沉舟拍了拍你', '沉舟轻轻拍了拍你', '沉舟戳了戳你', '沉舟摸了摸你的头', '沉舟拍了拍你的肩膀'];
+                    const patReplies = ['梦角拍了拍你', '梦角轻轻拍了拍你', '梦角戳了戳你', '梦角摸了摸你的头', '梦角拍了拍你的肩膀'];
                     addSystemMessage(randomFrom(patReplies));
                     setTimeout(() => {
                         const replies = ['嗯？', '在呢', '干嘛~', '☺️', '听到啦', '我在', '？', '好~', '嗯哼', '想你了'];
@@ -8673,7 +9542,7 @@
             function setReplyTo(msg) {
                 replyToMsg = msg;
                 if (msg) {
-                    const sender = msg.sender === 'me' ? '我' : '沉舟';
+                    const sender = msg.sender === 'me' ? '我' : '梦角';
                     replySender.textContent = sender;
                     replyText.textContent = msg.content || '[消息]';
                     replyPreview.classList.add('active');
@@ -8765,14 +9634,14 @@
                     if (msg.sender === 'other') {
                         const img = document.createElement('img');
                         img.src = settings.sinkAvatar || '';
-                        img.alt = '沉舟';
+                        img.alt = '梦角';
                         img.onerror = function() { this.style.display = 'none';
                             this.parentElement.style.background = '#1a1a1a'; };
                         avatarDiv.appendChild(img);
                         avatarDiv.addEventListener('dblclick', function(e) {
                             e.stopPropagation();
-                            const patMsgs = ['你拍了拍沉舟', '你轻轻拍了拍沉舟', '你拍了拍沉舟的肩膀', '你拍了拍沉舟的头', '你戳了戳沉舟',
-                                '你拍了拍沉舟的背'
+                            const patMsgs = ['你拍了拍梦角', '你轻轻拍了拍梦角', '你拍了拍梦角的肩膀', '你拍了拍梦角的头', '你戳了戳梦角',
+                                '你拍了拍梦角的背'
                             ];
                             addSystemMessage(randomFrom(patMsgs));
                             setTimeout(() => {
@@ -8806,7 +9675,7 @@
                     if (msg.replyTo) {
                         const replyBlock = document.createElement('div');
                         replyBlock.className = 'message-reply';
-                        const sender = msg.replyTo.sender === 'me' ? '我' : '沉舟';
+                        const sender = msg.replyTo.sender === 'me' ? '我' : '梦角';
                         replyBlock.innerHTML =
                             `<div class="reply-sender">↩️ ${sender}</div><div class="reply-text">${msg.replyTo.content || '[消息]'}</div>`;
                         contentDiv.appendChild(replyBlock);
@@ -8841,7 +9710,6 @@
                     } else {
                         bubble.textContent = contentText;
                     }
-                    // 修复：在bubble上绑定contextmenu事件
                     bubble.addEventListener('contextmenu', function(e) {
                         e.preventDefault();
                         e.stopPropagation();
@@ -8978,7 +9846,7 @@
                         answerCall();
                     }
                 }, 2000 + Math.random() * 1500);
-                addSystemMessage('📞 你呼叫了沉舟');
+                addSystemMessage('📞 你呼叫了梦角');
             }
 
             function answerCall() {
@@ -8991,12 +9859,12 @@
                 startCallTimer();
                 if (isMiniModeCall) { miniStatus.textContent = '通话中'; }
                 if (callState === 'incoming') {
-                    addSystemMessage('📞 你接听了沉舟的来电');
+                    addSystemMessage('📞 你接听了梦角的来电');
                 } else {
-                    addSystemMessage('📞 沉舟接听了你的呼叫');
+                    addSystemMessage('📞 梦角接听了你的呼叫');
                 }
                 if (settings.notification) {
-                    showNotification('📞 通话中', '与沉舟的通话正在进行');
+                    showNotification('📞 通话中', '与梦角的通话正在进行');
                 }
                 callState = 'talking';
             }
@@ -9041,14 +9909,14 @@
                 callAnswerBtn.style.display = 'flex';
                 callAnswerBtn.textContent = '📞';
                 callAnswerBtn.style.background = '#34c759';
-                addSystemMessage('📞 沉舟来电…');
+                addSystemMessage('📞 梦角来电…');
                 if (settings.notification) {
-                    showNotification('📞 沉舟来电', '点击接听');
+                    showNotification('📞 梦角来电', '点击接听');
                 }
                 if (navigator.vibrate) { navigator.vibrate([200, 100, 200]); }
                 setTimeout(() => {
                     if (callState === 'incoming') {
-                        addSystemMessage('📞 沉舟的来电已超时');
+                        addSystemMessage('📞 梦角的来电已超时');
                         callState = 'ended';
                         hideCallOverlay();
                         hideCallMini();
@@ -9239,7 +10107,7 @@
                             const idx = messages.indexOf(ownLast);
                             if (idx > -1) {
                                 messages.splice(idx, 1);
-                                addSystemMessage('沉舟撤回了一条消息');
+                                addSystemMessage('梦角撤回了一条消息');
                                 saveData();
                                 renderMessages();
                             }
@@ -9277,9 +10145,9 @@
                             saveData();
                             renderMessages();
                             if (!desktopPage.classList.contains('hidden')) {
-                                showDesktopNotif('沉舟引用回复了你', reply, settings.sinkAvatar);
+                                showDesktopNotif('梦角引用回复了你', reply, settings.sinkAvatar);
                             }
-                            if (settings.notification) { showNotification('💬 沉舟引用回复了你', reply); }
+                            if (settings.notification) { showNotification('💬 梦角引用回复了你', reply); }
                             setTimeout(() => {
                                 const m = messages.find(m => m.id === replyMsg.id);
                                 if (m) { m.read = true;
@@ -9367,10 +10235,10 @@
                             renderMessages();
                             sentCount++;
                             if (!desktopPage.classList.contains('hidden')) {
-                                showDesktopNotif('沉舟', reply, settings.sinkAvatar);
+                                showDesktopNotif('梦角', reply, settings.sinkAvatar);
                             }
                             if (settings.notification && sentCount === 1) {
-                                showNotification('💬 沉舟回复了你', reply);
+                                showNotification('💬 梦角回复了你', reply);
                             }
                             setTimeout(() => {
                                 const m = messages.find(m => m.id === replyMsg.id);
@@ -9390,7 +10258,7 @@
             }
 
             // =========================================================
-            // 沉舟主动发消息
+            // 梦角主动发消息
             // =========================================================
             function startSinkActive() {
                 if (sinkActiveTimer) clearInterval(sinkActiveTimer);
@@ -9426,10 +10294,10 @@
                         renderMessages();
                         showTyping(false);
                         if (!desktopPage.classList.contains('hidden')) {
-                            showDesktopNotif('沉舟主动发来消息', msg, settings.sinkAvatar);
+                            showDesktopNotif('梦角主动发来消息', msg, settings.sinkAvatar);
                         }
                         if (settings.notification) {
-                            showNotification('💬 沉舟主动发来消息', msg);
+                            showNotification('💬 梦角主动发来消息', msg);
                         }
                         setTimeout(() => {
                             const m = messages.find(m => m.id === replyMsg.id);
@@ -9442,16 +10310,19 @@
             }
 
             // =========================================================
-            // 音乐窗口拖拽
+            // 音乐窗口拖拽 - 重构为更顺畅
             // =========================================================
             function initDrag() {
-                const handle = musicWindow.querySelector('.window-header');
                 let startX, startY, startLeft, startTop;
+                let dragTarget = null;
 
                 function onStart(e) {
-                    if (e.target.closest('.close-window-btn') || e.target.closest('#toggleMiniBtn')) return;
-                    if (e.target.closest('.ctrl-btn') || e.target.closest('.tool-btn')) return;
-                    if (e.target.closest('.playlist-item') || e.target.closest('input[type="range"]')) return;
+                    // 如果点击的是按钮或输入控件，不启动拖拽
+                    const target = e.target.closest('button, input, select, textarea, .ctrl-btn, .window-controls, .playlist-item, .disc-record');
+                    if (target) return;
+                    // 判断是否在窗口内
+                    if (!musicWindow.contains(e.target)) return;
+
                     isDragging = true;
                     const rect = musicWindow.getBoundingClientRect();
                     const touch = e.touches ? e.touches[0] : e;
@@ -9490,10 +10361,11 @@
                     musicWindow.style.transition = '';
                 }
 
-                handle.addEventListener('mousedown', onStart);
+                // 将事件绑定到整个窗口，但通过 onStart 中的 target 检查排除交互元素
+                musicWindow.addEventListener('mousedown', onStart);
                 document.addEventListener('mousemove', onMove);
                 document.addEventListener('mouseup', onEnd);
-                handle.addEventListener('touchstart', onStart, { passive: false });
+                musicWindow.addEventListener('touchstart', onStart, { passive: false });
                 document.addEventListener('touchmove', onMove, { passive: false });
                 document.addEventListener('touchend', onEnd, { passive: false });
             }
@@ -9521,7 +10393,17 @@
             function toggleMiniMode() {
                 isMiniMode = !isMiniMode;
                 musicWindow.classList.toggle('mini', isMiniMode);
-                toggleMiniBtn.textContent = isMiniMode ? '+' : '─';
+                toggleMiniBtn.textContent = isMiniMode ? '+' : '−';
+                // 调整窗口位置防止超出边界
+                if (isMiniMode) {
+                    const rect = musicWindow.getBoundingClientRect();
+                    if (rect.right > window.innerWidth) {
+                        musicWindow.style.left = (window.innerWidth - rect.width - 10) + 'px';
+                    }
+                    if (rect.bottom > window.innerHeight) {
+                        musicWindow.style.top = (window.innerHeight - rect.height - 10) + 'px';
+                    }
+                }
             }
 
             // =========================================================
@@ -9540,16 +10422,16 @@
                             audioPlayer.pause();
                             isPlaying = false;
                             updatePlayerUI();
-                            addSystemMessage('⏸ 沉舟暂停了音乐');
-                            notifyInteraction('⏸ 沉舟暂停了音乐', '当前歌曲已暂停');
+                            addSystemMessage('⏸ 梦角暂停了音乐');
+                            notifyInteraction('⏸ 梦角暂停了音乐', '当前歌曲已暂停');
                         }
                     } else {
                         if (!isPlaying && audioPlayer.src) {
                             audioPlayer.play().then(() => {
                                 isPlaying = true;
                                 updatePlayerUI();
-                                addSystemMessage('▶️ 沉舟继续播放');
-                                notifyInteraction('▶️ 沉舟继续播放', '音乐继续');
+                                addSystemMessage('▶️ 梦角继续播放');
+                                notifyInteraction('▶️ 梦角继续播放', '音乐继续');
                             }).catch(() => {});
                         }
                     }
@@ -9650,6 +10532,11 @@
                         clearInterval(timer);
                         setTimeout(() => {
                             loadingScreen.classList.add('hidden');
+                            // 加载完成后让主容器淡入
+                            const app = document.getElementById('app');
+                            if (app) {
+                                app.classList.add('loaded');
+                            }
                         }, 400);
                         showDesktop();
                         updateDesktopClock();
@@ -9745,6 +10632,8 @@
                 if (!settings.callCover) settings.callCover = '';
                 if (!settings.desktopText) settings.desktopText = '今天也要开心呀';
                 if (!settings.desktopBg) settings.desktopBg = '';
+                if (!settings.mode) settings.mode = 'day';
+                if (!settings.themeColor) settings.themeColor = 'default';
                 if (!calendarEvents) calendarEvents = [];
                 if (!emojis) emojis = [];
                 if (!wordCards || Object.keys(wordCards).length === 0) {
@@ -9760,6 +10649,9 @@
                 loadLettersData();
                 saveMomentsData();
                 saveLettersData();
+                // 恢复主题
+                currentMode = settings.mode || 'day';
+                currentThemeColor = settings.themeColor || 'default';
             }
 
             function saveData() {
@@ -10034,7 +10926,6 @@
             function bindMailEvents() {
                 mailBackBtn.addEventListener('click', showDesktop);
 
-                // 切换标签
                 document.querySelectorAll('.mail-tabs .tab-btn').forEach(btn => {
                     btn.addEventListener('click', function() {
                         const tab = this.dataset.tab;
@@ -10042,20 +10933,17 @@
                     });
                 });
 
-                // 打开写信弹窗：点击卡片或按钮均可
                 if (mailWriteCard) {
                     mailWriteCard.addEventListener('click', openWriteModal);
                 }
                 mailOpenWriteBtn.addEventListener('click', openWriteModal);
 
-                // 关闭弹窗
                 mwClose.addEventListener('click', closeWriteModal);
                 mwCancel.addEventListener('click', closeWriteModal);
                 mailWriteOverlay.addEventListener('click', function(e) {
                     if (e.target === this) closeWriteModal();
                 });
 
-                // 发送
                 mwSend.addEventListener('click', sendMail);
                 mwInput.addEventListener('keydown', function(e) {
                     if (e.key === 'Enter' && !e.shiftKey) {
@@ -10064,7 +10952,6 @@
                     }
                 });
 
-                // 信纸颜色选择
                 colorOpts.forEach(el => {
                     el.addEventListener('click', function() {
                         colorOpts.forEach(c => c.classList.remove('active'));
@@ -10074,7 +10961,6 @@
                     });
                 });
 
-                // 上传底图
                 mwBgUpload.addEventListener('change', function(e) {
                     const file = e.target.files[0];
                     if (!file) return;
@@ -10088,10 +10974,8 @@
                     reader.readAsDataURL(file);
                 });
 
-                // 清除底图
                 mwClearBg.addEventListener('click', function() {
                     mwBgData = null;
-                    // 默认选第一个颜色
                     const firstColor = document.querySelector('.mw-color-opt');
                     if (firstColor) {
                         colorOpts.forEach(c => c.classList.remove('active'));
@@ -10099,6 +10983,30 @@
                     }
                     updatePaper();
                 });
+            }
+
+            // =========================================================
+            // 音乐导入增强 - 处理网易云链接等
+            // =========================================================
+            function handleImportLink(link) {
+                link = link.trim();
+                if (!link) return;
+                // 检测是否是网易云音乐外链
+                if (link.includes('music.163.com/song/media/outer/url')) {
+                    // 尝试提取真实音频URL，但可能跨域，我们直接使用链接尝试加载
+                    // 同时给出提示
+                    const confirmMsg = '网易云音乐外链可能因跨域限制无法直接播放，是否尝试直接加载？如果失败，建议使用直链(mp3/m4a/wav)。';
+                    if (!confirm(confirmMsg)) return;
+                    // 直接尝试加载
+                    let name = prompt('请输入歌曲名称:', '网易云音乐');
+                    if (!name || !name.trim()) name = '网易云音乐';
+                    addSong(name.trim(), link);
+                    return;
+                }
+                // 普通链接
+                let name = prompt('请输入歌曲名称:', link.split('/').pop() || '音乐链接');
+                if (!name || !name.trim()) name = link.split('/').pop() || '音乐链接';
+                addSong(name.trim(), link);
             }
 
             // =========================================================
@@ -10237,39 +11145,42 @@
                 closeMusicWindow.addEventListener('click', () => toggleWindow(false));
                 toggleMiniBtn.addEventListener('click', (e) => { e.stopPropagation();
                     toggleMiniMode(); });
+
+                // 播放按钮
                 winPlayBtn.addEventListener('click', togglePlay);
                 winNextBtn.addEventListener('click', nextSong);
                 winPrevBtn.addEventListener('click', prevSong);
-                audioPlayer.addEventListener('timeupdate', function() {
-                    if (audioPlayer.duration && !isNaN(audioPlayer.duration)) {
-                        winProgress.value = audioPlayer.currentTime;
-                        winCurrentTime.textContent = formatDuration(audioPlayer.currentTime);
-                        winDuration.textContent = formatDuration(audioPlayer.duration);
-                    }
+
+                // 播放列表弹窗
+                winListToggle.addEventListener('click', (e) => { e.stopPropagation();
+                    togglePlaylistPopup(); });
+                playlistPopupClose.addEventListener('click', closePlaylistPopup);
+                playlistPopupOverlay.addEventListener('click', function(e) {
+                    if (e.target === this) closePlaylistPopup();
                 });
-                audioPlayer.addEventListener('ended', nextSong);
-                winProgress.addEventListener('input', function() { if (audioPlayer.duration) audioPlayer.currentTime =
-                        parseFloat(this.value); });
-                winCoverBtn.addEventListener('click', (e) => { e.stopPropagation();
-                    winCoverInput.click(); });
-                winCoverInput.addEventListener('change', function(e) {
-                    const file = e.target.files[0];
-                    if (!file) { winCoverInput.value = ''; return; }
-                    const reader = new FileReader();
-                    reader.onload = function(ev) { updateCurrentCover(ev.target.result);
-                        winCoverInput.value = ''; };
-                    reader.onerror = function() { alert('读取失败');
-                        winCoverInput.value = ''; };
-                    reader.readAsDataURL(file);
+
+                // 导入弹窗
+                winImportBtn.addEventListener('click', (e) => { e.stopPropagation();
+                    toggleImportPopup(); });
+                importPopupClose.addEventListener('click', closeImportPopup);
+                importPopupOverlay.addEventListener('click', function(e) {
+                    if (e.target === this) closeImportPopup();
                 });
-                winImportBtn.addEventListener('click', function() {
-                    const link = prompt('请输入音乐链接 (mp3, m4a, wav):');
+
+                // 导入链接 - 增强
+                importLinkOption.addEventListener('click', function() {
+                    closeImportPopup();
+                    const link = prompt('请输入音乐链接 (mp3, m4a, wav 或网易云外链):');
                     if (!link || !link.trim()) return;
-                    let name = prompt('请输入歌曲名称:', link.split('/').pop() || '音乐链接');
-                    if (!name || !name.trim()) name = link.split('/').pop() || '音乐链接';
-                    addSong(name.trim(), link.trim());
+                    handleImportLink(link);
                 });
-                winFileBtn.addEventListener('click', () => winFileInput.click());
+
+                // 导入文件
+                importFileOption.addEventListener('click', function() {
+                    closeImportPopup();
+                    winFileInput.click();
+                });
+
                 winFileInput.addEventListener('change', function(e) {
                     const file = e.target.files[0];
                     if (!file) return;
@@ -10283,11 +11194,37 @@
                     };
                     reader.readAsDataURL(file);
                 });
-                winListToggle.addEventListener('click', function() {
-                    playlistVisible = !playlistVisible;
-                    winPlaylistContainer.classList.toggle('open', playlistVisible);
-                    winListToggle.textContent = playlistVisible ? '📋 收起列表' : '📋 列表 (' + playlist.length + ')';
+
+                // 封面上传（点击封面区域触发）
+                discRecord.addEventListener('dblclick', function() {
+                    if (playlist.length > 0) {
+                        winCoverInput.click();
+                    }
                 });
+                winCoverInput.addEventListener('change', function(e) {
+                    const file = e.target.files[0];
+                    if (!file) { winCoverInput.value = ''; return; }
+                    const reader = new FileReader();
+                    reader.onload = function(ev) {
+                        updateCurrentCover(ev.target.result);
+                        winCoverInput.value = '';
+                    };
+                    reader.onerror = function() { alert('读取失败');
+                        winCoverInput.value = ''; };
+                    reader.readAsDataURL(file);
+                });
+
+                // 音频进度
+                audioPlayer.addEventListener('timeupdate', function() {
+                    if (audioPlayer.duration && !isNaN(audioPlayer.duration)) {
+                        winProgress.value = audioPlayer.currentTime;
+                        winCurrentTime.textContent = formatDuration(audioPlayer.currentTime);
+                        winDuration.textContent = formatDuration(audioPlayer.duration);
+                    }
+                });
+                audioPlayer.addEventListener('ended', nextSong);
+                winProgress.addEventListener('input', function() { if (audioPlayer.duration) audioPlayer.currentTime =
+                        parseFloat(this.value); });
 
                 // 表情包
                 emojiBtn.addEventListener('click', function(e) {
@@ -10336,19 +11273,32 @@
                 styleBtn.addEventListener('click', openStyle);
                 closeStyle.addEventListener('click', closeStyleFn);
                 styleModal.addEventListener('click', function(e) { if (e.target === this) closeStyleFn(); });
-                themeStyleOptions.addEventListener('click', function(e) {
+
+                // 主题模式
+                modeOptions.addEventListener('click', function(e) {
                     const btn = e.target.closest('.opt');
                     if (!btn) return;
                     const val = btn.dataset.value;
                     if (val) {
-                        settings.themeStyle = val;
-                        applyStyles();
+                        currentMode = val;
+                        applyTheme();
                         saveData();
-                        document.querySelectorAll('#themeStyleOptions .opt').forEach(el => el.classList.remove(
-                            'active'));
-                        btn.classList.add('active');
                     }
                 });
+
+                // 主题色
+                themeColorOptions.addEventListener('click', function(e) {
+                    const btn = e.target.closest('.opt');
+                    if (!btn) return;
+                    const val = btn.dataset.value;
+                    if (val) {
+                        currentThemeColor = val;
+                        applyTheme();
+                        saveData();
+                    }
+                });
+
+                // 气泡样式
                 bubbleStyleOptions.addEventListener('click', function(e) {
                     const btn = e.target.closest('.opt');
                     if (!btn) return;
@@ -10362,6 +11312,7 @@
                         btn.classList.add('active');
                     }
                 });
+
                 bubbleOpacitySlider.addEventListener('input', function() { applyBubbleOpacity(parseInt(this.value)); });
                 document.querySelectorAll('.font-opt').forEach(el => {
                     el.addEventListener('click', function() {
@@ -10370,7 +11321,7 @@
                     });
                 });
 
-                // 设置 - 修复打开
+                // 设置
                 navSettings.addEventListener('click', openSettings);
                 settingsClose.addEventListener('click', closeSettings);
                 settingsOverlay.addEventListener('click', closeSettings);
@@ -10510,11 +11461,23 @@
                     };
                     reader.readAsDataURL(file);
                 });
+
+                // 备注名修改 - 实时更新全局
                 sinkNameInput.addEventListener('input', function() {
-                    settings.sinkName = this.value.trim() || DEFAULT_SINK_NAME;
-                    applyStyles();
-                    saveData();
+                    const val = this.value.trim();
+                    if (val) {
+                        updateSinkName(val);
+                    }
                 });
+                sinkNameInput.addEventListener('blur', function() {
+                    const val = this.value.trim();
+                    if (!val) {
+                        this.value = settings.sinkName || DEFAULT_SINK_NAME;
+                    } else {
+                        updateSinkName(val);
+                    }
+                });
+
                 bgInput.addEventListener('change', function(e) {
                     const file = e.target.files[0];
                     if (!file) return;
@@ -10581,7 +11544,9 @@
                             soundStyle: 'soft',
                             callCover: '',
                             desktopText: '今天也要开心呀',
-                            desktopBg: ''
+                            desktopBg: '',
+                            mode: 'day',
+                            themeColor: 'default'
                         };
                         musicLogs = [];
                         calendarEvents = [];
