@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#f5f2ec">
+    <title>私密传讯</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=ZCOOL+KuaiLe&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
+
+    <!-- 样式：按模块拆分，改哪块看哪块 -->
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/desktop.css">
+    <link rel="stylesheet" href="css/chat.css">
+    <link rel="stylesheet" href="css/panels.css">
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/music.css">
+    <link rel="stylesheet" href="css/moments.css">
+    <link rel="stylesheet" href="css/mail.css">
+</head>
+<body>
+
+    <!-- ===== 加载 ===== -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loader-icon"></div>
+        <div class="loader-text">和你相遇的每一天</div>
+        <div class="loader-sub"><i>The homing of love</i></div>
+        <div class="progress-wrap">
+            <div class="progress-bar" id="loadingProgressBar"></div>
+        </div>
+        <div class="progress-label" id="loadingProgressLabel">0%</div>
+    </div>
+
+    <!-- ===== 主应用 ===== -->
+    <div class="app-container" id="app">
+
+        <!-- ===== 桌面 ===== -->
+        <div class="desktop-page" id="desktopPage">
+            <div class="desktop-bg-upload" title="更换桌面背景">
+                🖼️
+                <input type="file" accept="image/*" id="desktopBgInput">
+            </div>
+            <div class="desktop-notification" id="desktopNotif">
+                <div class="notif-avatar"><img id="notifAvatar" src="" alt="梦角"></div>
+                <div class="notif-body">
+                    <div class="notif-sender" id="notifSender">梦角</div>
+                    <div class="notif-text" id="notifText">新消息</div>
+                </div>
+                <button class="notif-close" id="notifClose">✕</button>
+            </div>
+            <div class="desktop-content">
+                <div class="desktop-card">
+                    <div class="desktop-time" id="desktopTime">00:00</div>
+                    <div class="desktop-date" id="desktopDate">2026年 8月10日 星期一</div>
+                    <div class="desktop-text" id="desktopText" contenteditable="false" spellcheck="false">今天也要开心呀</div>
+                </div>
+            </div>
+            <div class="desktop-nav">
+                <button class="nav-item" id="navChat">
+                    <span class="nav-icon">💬</span>
+                    <span class="nav-label">聊天</span>
+                    <span class="badge" id="navChatBadge" style="display:none;">0</span>
+                </button>
+                <button class="nav-item" id="navMail">
+                    <span class="nav-icon">✉️</span>
+                    <span class="nav-label">信箱</span>
+                    <span class="badge" id="mailBadge" style="display:none;">0</span>
+                </button>
+                <button class="nav-item" id="navMoments">
+                    <span class="nav-icon">📷</span>
+                    <span class="nav-label">朋友圈</span>
+                </button>
+                <button class="nav-item" id="navSettings">
+                    <span class="nav-icon">⚙️</span>
+                    <span class="nav-label">设置</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- ===== 聊天 ===== -->
+        <div class="chat-page hidden" id="chatPage">
+            <header class="chat-header" id="chatHeader">
+                <button class="back-btn" id="chatBackBtn" title="返回桌面">‹</button>
+                <div class="header-avatar" id="headerAvatar">
+                    <img id="headerAvatarImg" src="" alt="梦角">
+                </div>
+                <div class="header-info">
+                    <div class="header-name" id="headerName">梦角</div>
+                    <div class="header-status" id="headerStatus">
+                        <div class="status-line"><span class="value" id="statusState">静候</span></div>
+                        <div class="status-line"><span class="value mood" id="statusMood">🌙</span></div>
+                        <div class="status-line typing" id="statusTyping">正在输入…</div>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button class="header-btn" id="calendarBtn" aria-label="日历">📅</button>
+                    <button class="header-btn" id="musicHeaderBtn" aria-label="音乐">🎵<span class="badge" id="headerMusicBadge" style="display:none;">0</span></button>
+                    <button class="header-btn" id="styleBtn" aria-label="个性化">🎨</button>
+                </div>
+            </header>
+            <div class="chat-messages" id="chatMessages">
+                <div class="empty-state" id="emptyState">
+                    <div class="icon">🌙</div>
+                    <p>与梦角的私密空间</p>
+                    <div class="sub">写下你想说的话吧</div>
+                </div>
+                <div id="messageContainer"></div>
+            </div>
+            <div class="chat-input-area" id="inputArea">
+                <div class="reply-preview" id="replyPreview">
+                    <div class="reply-info">
+                        <span class="r-sender" id="replySender">梦角</span>
+                        <span class="r-text" id="replyText">引用内容</span>
+                    </div>
+                    <button class="reply-cancel" id="replyCancel">✕</button>
+                </div>
+                <div class="input-row">
+                    <div class="input-left">
+                        <button class="emoji-btn" id="emojiBtn" title="表情包">😊</button>
+                        <button class="call-btn" id="callBtn" title="打电话">📞</button>
+                        <textarea id="msgInput" rows="1" placeholder="输入传讯…" maxlength="2000"></textarea>
+                    </div>
+                    <button class="send-btn" id="sendBtn" aria-label="发送">
+                        <svg viewBox="0 0 24 24" style="width:22px;height:22px;fill:currentColor;"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== 表情包 ===== -->
+        <div class="emoji-panel" id="emojiPanel">
+            <div class="emoji-grid" id="emojiGrid">
+                <div class="emoji-empty">还没有表情包，点击 + 上传 ✨</div>
+            </div>
+        </div>
+
+        <!-- ===== 长按菜单 ===== -->
+        <div class="context-menu" id="contextMenu">
+            <button class="menu-item" id="menuReply"><span class="icon">↩️</span> 引用</button>
+            <button class="menu-item danger" id="menuRevoke"><span class="icon">🗑️</span> 撤回</button>
+        </div>
+
+        <!-- ===== 通话 ===== -->
+        <div class="call-overlay" id="callOverlay">
+            <div class="call-bg" id="callBg"></div>
+            <div class="call-content">
+                <div class="call-avatar" id="callAvatar"><img id="callAvatarImg" src="" alt="梦角"></div>
+                <div class="call-name" id="callName">梦角</div>
+                <div class="call-status" id="callStatus">正在呼叫…</div>
+                <div class="call-timer" id="callTimer">00:00</div>
+                <div class="call-actions">
+                    <button class="call-btn minimize" id="callMinimizeBtn" title="缩小为悬浮窗">─</button>
+                    <button class="call-btn hangup" id="callHangupBtn" title="挂断">📞</button>
+                    <button class="call-btn answer" id="callAnswerBtn" title="接听" style="display:none;">📞</button>
+                </div>
+            </div>
+        </div>
+        <div class="call-mini" id="callMini">
+            <div class="mini-avatar" id="miniAvatar"><img id="miniAvatarImg" src="" alt="梦角"></div>
+            <div class="mini-timer" id="miniTimer">00:00</div>
+            <div class="mini-status" id="miniStatus">通话中</div>
+            <button class="mini-hangup" id="miniHangupBtn">✕</button>
+        </div>
+
+        <!-- ===== 设置面板 ===== -->
+        <div class="settings-overlay" id="settingsOverlay"></div>
+        <div class="settings-panel" id="settingsPanel">
+            <div class="settings-header">
+                <h3>⚙️ 设置</h3>
+                <button class="settings-close" id="settingsClose">✕</button>
+            </div>
+            <div class="settings-group">
+                <div class="wordcard-entry" id="wordcardEntry">
+                    <div class="entry-left">
+                        <span class="icon">📇</span>
+                        <div class="info">
+                            <div class="title">字卡管理</div>
+                            <div class="sub">管理梦角的回复字卡 · 分组 · 批量导入</div>
+                        </div>
+                    </div>
+                    <span class="entry-arrow">›</span>
+                </div>
+            </div>
+            <div class="settings-group">
+                <label>我的头像</label>
+                <div class="settings-row">
+                    <div class="avatar-upload" id="myAvatarUpload">
+                        <img id="myAvatarImg" src="" alt="我的头像">
+                        <input type="file" accept="image/*" id="myAvatarInput">
+                        <div class="placeholder" id="myAvatarPlaceholder">+</div>
+                    </div>
+                    <span class="desc">点击更换</span>
+                </div>
+            </div>
+            <div class="settings-group">
+                <label>梦角头像</label>
+                <div class="settings-row">
+                    <div class="avatar-upload" id="sinkAvatarUpload">
+                        <img id="sinkAvatarImg" src="" alt="梦角头像">
+                        <input type="file" accept="image/*" id="sinkAvatarInput">
+                        <div class="placeholder" id="sinkAvatarPlaceholder">+</div>
+                    </div>
+                    <span class="desc">默认纯黑</span>
+                </div>
+            </div>
+            <div class="settings-group">
+                <label>梦角备注名</label>
+                <div class="settings-row">
+                    <input class="settings-input" id="sinkNameInput" type="text" placeholder="输入备注名" maxlength="20">
+                    <span class="desc" style="font-size:12px;">显示在顶部</span>
+                </div>
+            </div>
+            <div class="settings-group">
+                <label>聊天背景</label>
+                <div class="settings-bg-upload">
+                    <div class="bg-preview" id="bgPreview"></div>
+                    <div class="bg-input-wrap">
+                        <button class="bg-btn">📷 上传图片</button>
+                        <input type="file" accept="image/*" id="bgInput">
+                    </div>
+                    <button class="bg-clear" id="bgClear">✕ 清除</button>
+                </div>
+            </div>
+            <div class="settings-group" style="border-top:1px solid #e8ecf1; padding-top:12px;">
+                <label>📞 通话封面</label>
+                <div class="settings-bg-upload">
+                    <div class="bg-preview" id="callCoverPreview" style="width:80px;height:56px;"></div>
+                    <div class="bg-input-wrap">
+                        <button class="bg-btn">📷 上传封面</button>
+                        <input type="file" accept="image/*" id="callCoverInput">
+                    </div>
+                    <button class="bg-clear" id="callCoverClear">✕ 清除</button>
+                </div>
+                <div class="desc">通话时显示的背景图片</div>
+            </div>
+            <div class="settings-group" style="border-top:1px solid #e8ecf1; padding-top:12px;">
+                <label>🤖 梦角回复控制</label>
+                <div class="desc" style="margin-bottom:6px;">调整梦角回复的速度、数量和行为</div>
+                <div style="margin-bottom:8px;">
+                    <div style="font-size:13px;color:#6b6b7a;margin-bottom:4px;">回复速度范围</div>
+                    <div class="range-row">
+                        <input type="number" id="replySpeedMin" min="1" max="60" value="2">
+                        <span class="range-label">秒 ～</span>
+                        <input type="number" id="replySpeedMax" min="1" max="30" value="5">
+                        <span class="range-label">分钟</span>
+                    </div>
+                    <div class="desc">您发送消息后，梦角等待的随机时间区间</div>
+                </div>
+                <div style="margin-bottom:8px;">
+                    <div style="font-size:13px;color:#6b6b7a;margin-bottom:4px;">单次回复最大条数</div>
+                    <div class="range-row">
+                        <input type="number" id="replyMaxCount" min="1" max="9" value="3">
+                        <span class="range-label">条（1~9）</span>
+                    </div>
+                    <div class="desc">每次回复最多连续发送的消息数量</div>
+                </div>
+                <div style="margin-bottom:8px;">
+                    <div style="font-size:13px;color:#6b6b7a;margin-bottom:4px;">🧩 拼字卡</div>
+                    <div class="toggle-row">
+                        <span class="toggle-label" id="sinkCombineLabel">关闭</span>
+                        <div class="toggle-switch" id="sinkCombineToggle">
+                            <span class="toggle-knob"></span>
+                        </div>
+                    </div>
+                    <div class="desc">开启后，梦角会从字卡库中抽取多条组合成一条长消息回复</div>
+                </div>
+                <div style="margin-bottom:4px;">
+                    <div style="font-size:13px;color:#6b6b7a;margin-bottom:4px;">主动发消息</div>
+                    <div class="toggle-row">
+                        <span class="toggle-label" id="sinkActiveLabel">关闭</span>
+                        <div class="toggle-switch" id="sinkActiveToggle">
+                            <span class="toggle-knob"></span>
+                        </div>
+                    </div>
+                    <div class="desc">开启后，梦角会每隔 8~20 秒主动发一条消息（概率极高）</div>
+                </div>
+            </div>
+            <div class="settings-group" style="border-top:1px solid #e8ecf1; padding-top:12px;">
+                <label>🔔 通知与音效</label>
+                <div style="margin-bottom:8px;">
+                    <div style="font-size:13px;color:#6b6b7a;margin-bottom:4px;">桌面通知</div>
+                    <div class="toggle-row">
+                        <span class="toggle-label" id="notificationLabel">关闭</span>
+                        <div class="toggle-switch" id="notificationToggle">
+                            <span class="toggle-knob"></span>
+                        </div>
+                    </div>
+                    <div class="desc">开启后，梦角主动发消息时弹出系统通知（需浏览器授权）</div>
+                </div>
+                <div style="margin-bottom:8px;">
+                    <div style="font-size:13px;color:#6b6b7a;margin-bottom:4px;">打字音效</div>
+                    <div class="toggle-row">
+                        <span class="toggle-label" id="soundToggleLabel">关闭</span>
+                        <div class="toggle-switch" id="soundToggle">
+                            <span class="toggle-knob"></span>
+                        </div>
+                    </div>
+                    <div class="desc">发送和接收消息时播放轻快的打字音效</div>
+                </div>
+                <div style="margin-bottom:4px;">
+                    <div style="font-size:13px;color:#6b6b7a;margin-bottom:4px;">音效风格</div>
+                    <div class="sound-select-row">
+                        <select id="soundStyleSelect">
+                            <option value="soft">✨ 轻柔敲击</option>
+                            <option value="crisp">🎹 清脆键盘</option>
+                            <option value="warm">🪵 温暖木质</option>
+                        </select>
+                        <button class="preview-btn" id="soundPreviewBtn">▶ 试听</button>
+                    </div>
+                    <div class="desc">选择你喜欢的打字音效风格</div>
+                </div>
+            </div>
+            <div class="settings-group" style="border-top:1px solid #e8ecf1; padding-top:12px;">
+                <label>数据备份</label>
+                <div class="settings-data">
+                    <button class="data-btn primary" id="exportDataBtn">📤 导出数据</button>
+                    <button class="data-btn" id="importDataBtn">📥 导入数据</button>
+                    <input type="file" id="importFileInput" accept=".json" style="display:none;">
+                </div>
+                <div class="desc">导出为JSON文件备份，导入可恢复全部数据</div>
+            </div>
+            <div class="settings-group">
+                <div class="settings-danger">
+                    <button class="danger-btn" id="clearMessagesBtn">🗑️ 清空聊天记录</button>
+                    <button class="danger-btn" id="resetAllBtn">🔄 重置所有设置</button>
+                </div>
+                <div style="font-size:11px;color:#6b6b7a;opacity:0.4;margin-top:4px;text-align:center;">
+                    所有数据仅保存在本地浏览器中
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== 字卡管理 ===== -->
+        <div class="wordcard-overlay" id="wordcardOverlay"></div>
+        <div class="wordcard-panel" id="wordcardPanel">
+            <div class="wc-header">
+                <h3>📇 字卡管理</h3>
+                <button class="wc-close" id="wordcardClose">✕</button>
+            </div>
+            <div class="wc-tabs" id="wcTabs"></div>
+            <div class="wc-toolbar">
+                <input class="wc-search" id="wcSearch" placeholder="搜索字卡…" />
+                <button class="wc-btn" id="wcAddBtn">+ 新增</button>
+                <button class="wc-btn" id="wcBatchBtn">📋 批量导入</button>
+                <button class="wc-btn" id="wcSelectAll">☑️ 全选</button>
+                <button class="wc-btn danger" id="wcDeleteSelected">🗑️ 删除选中</button>
+                <button class="wc-btn" id="wcImportFileBtn">📂 导入TXT/JSON</button>
+                <input type="file" id="wcFileInput" accept=".txt,.json" style="display:none;">
+                <button class="wc-btn" id="wcExportBtn">📤 导出</button>
+                <button class="wc-btn" id="wcResetDefault">↩️ 恢复默认</button>
+            </div>
+            <div class="wc-list" id="wcList">
+                <div class="wc-empty">当前分组没有字卡，添加一些吧 ✨</div>
+            </div>
+        </div>
+
+        <!-- ===== 批量导入 ===== -->
+        <div class="wc-batch-overlay" id="wcBatchOverlay">
+            <div class="wc-batch-modal">
+                <div class="batch-header">
+                    <h4>📋 批量导入字卡</h4>
+                    <button class="batch-close" id="wcBatchClose">✕</button>
+                </div>
+                <div class="batch-body">
+                    <textarea id="wcBatchText" placeholder="每行一条字卡内容&#10;换行作为新条目&#10;自动去重"></textarea>
+                    <div class="batch-info">
+                        <span>共 <span class="count" id="wcBatchCount">0</span> 条</span>
+                        <span class="hint">每行一条，自动去重</span>
+                    </div>
+                </div>
+                <div class="batch-footer">
+                    <button class="b-btn" id="wcBatchCancel">取消</button>
+                    <button class="b-btn primary" id="wcBatchConfirm">添加到当前分组</button>
+                </div>
+            </div>
+        </div>
+
+<!-- ===== 信箱页面 ===== -->
+        <div class="mail-page hidden" id="mailPage">
+            <div class="mail-top">
+                <button class="mail-back" id="mailBackBtn" title="返回桌面">‹</button>
+                <div class="mail-top-text">
+                    <h2>信箱</h2>
+                    <span>写一封信，等一场回音</span>
+                </div>
+                <span class="mail-badge" id="mailBadgeIndicator"></span>
+            </div>
+
+            <div class="mail-tabs">
+                <button class="tab-btn active" data-tab="write">写信</button>
+                <button class="tab-btn" data-tab="sent">寄出的信</button>
+                <button class="tab-btn" data-tab="inbox">收到的回信</button>
+            </div>
+
+            <div class="mail-content" id="mailContent">
+                <div class="mail-write-area" id="mailWriteArea">
+                    <div class="mail-compose" id="mailOpenWriteBtn">
+                        <span class="compose-stamp">✉</span>
+                        <div class="compose-title">给梦角写信</div>
+                        <div class="compose-sub">把想说的话留在这里，慢慢等一场回信</div>
+                        <div class="compose-divider"><i></i><span>✿</span><i></i></div>
+                        <div class="compose-tip">回信大约 2.5～4 小时，偶尔会久一点</div>
+                        <span class="compose-btn">写下这封信</span>
+                    </div>
+                    <p class="mail-note">信件会保留 7 天，记得回来看看回信</p>
+                </div>
+
+                <div class="mail-list hidden" id="mailSentList"><div id="sentItems"></div></div>
+                <div class="mail-list hidden" id="mailInboxList"><div id="inboxItems"></div></div>
+            </div>
+        </div>
+        <!-- ===== 写信弹窗 ===== -->
+        <div class="mail-write-overlay" id="mailWriteOverlay">
+            <div class="mail-write-modal">
+                <div class="mw-header">
+                    <h3>写给梦角</h3>
+                    <button class="mw-close" id="mwClose">✕</button>
+                </div>
+
+                <div class="mw-paper-options">
+                    <span class="mw-label">信纸</span>
+                    <span class="mw-color-opt active" data-color="#fdf7ef" style="background:#fdf7ef" title="奶油白"></span>
+                    <span class="mw-color-opt" data-color="#fdeef2" style="background:#fdeef2" title="樱花粉"></span>
+                    <span class="mw-color-opt" data-color="#eaf4fb" style="background:#eaf4fb" title="天空蓝"></span>
+                    <span class="mw-color-opt" data-color="#eaf6f0" style="background:#eaf6f0" title="薄荷绿"></span>
+                    <span class="mw-color-opt" data-color="#fbf1e2" style="background:#fbf1e2" title="香槟橙"></span>
+                    <span class="mw-color-opt" data-color="#f2eefa" style="background:#f2eefa" title="薰衣草"></span>
+                    <button class="mw-upload-btn" title="上传底图">
+                        底图
+                        <input type="file" accept="image/*" id="mwBgUpload">
+                    </button>
+                    <button class="mw-clear-bg" id="mwClearBg">清除</button>
+                </div>
+
+                <div class="mw-paper" id="mwPaper">
+                    <textarea id="mwInput" maxlength="500" placeholder="亲爱的……&#10;&#10;今天想和你说："></textarea>
+                    <div class="mw-paper-foot"><span id="mwCount">0</span> / 500</div>
+                </div>
+
+                <div class="mw-estimate" id="mwEstimate">✿ 寄出后大约 2.5～4 小时收到回信</div>
+
+                <div class="mw-actions">
+                    <button class="mw-cancel" id="mwCancel">收起</button>
+                    <button class="mw-send" id="mwSend">寄出这封信</button>
+                </div>
+            </div>
+        </div>
+        <!-- ===== 日历 ===== -->
+        <div class="calendar-modal" id="calendarModal">
+            <div class="cal-panel">
+                <div class="cal-header">
+                    <h3>📅 日历</h3>
+                    <button class="close-cal" id="closeCalendar">✕</button>
+                </div>
+                <div class="cal-nav">
+                    <button class="cal-arrow" id="calPrev">‹</button>
+                    <span class="cal-month-year" id="calMonthYear">2026年 8月</span>
+                    <button class="cal-arrow" id="calNext">›</button>
+                    <div class="cal-jump">
+                        <input type="number" id="calJumpYear" placeholder="年份" min="1900" max="2100" value="2026">
+                        <select id="calJumpMonth">
+                            <option value="0">1月</option><option value="1">2月</option><option value="2">3月</option>
+                            <option value="3">4月</option><option value="4">5月</option><option value="5">6月</option>
+                            <option value="6">7月</option><option value="7">8月</option><option value="8">9月</option>
+                            <option value="9">10月</option><option value="10">11月</option><option value="11">12月</option>
+                        </select>
+                        <button id="calJumpBtn">跳转</button>
+                    </div>
+                </div>
+                <div class="cal-weekdays">
+                    <span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span>
+                </div>
+                <div class="cal-days" id="calDays"></div>
+                <div class="cal-event-container">
+                    <div class="cal-event-tabs">
+                        <button class="tab-btn active" data-tab="detail">📅 日期详情</button>
+                        <button class="tab-btn" data-tab="all">📋 全部事件</button>
+                    </div>
+                    <div class="cal-event-detail" id="calEventDetail">
+                        <div class="detail-date" id="detailDate">8月7日</div>
+                        <div class="detail-list" id="detailList"></div>
+                        <div class="detail-add">
+                            <input type="text" id="detailEventInput" placeholder="事件名称">
+                            <select id="detailEventType">
+                                <option value="anniversary">纪念日</option>
+                                <option value="countdown">倒计时</option>
+                                <option value="festival">节日</option>
+                            </select>
+                            <button class="add-event-btn" id="detailAddBtn">+</button>
+                        </div>
+                    </div>
+                    <div class="cal-all-events" id="calAllEvents"></div>
+                </div>
+            </div>
+        </div>
+
+<!-- ===== 个性化 ===== -->
+        <div class="modal-overlay style-modal" id="styleModal">
+            <div class="modal-panel">
+                <div class="modal-header">
+                    <h3>个性化妆台</h3>
+                    <button class="close-modal" id="closeStyle">✕</button>
+                </div>
+
+                <div class="style-grid">
+
+                    <div class="style-item" style="grid-column: 1 / -1;">
+                        <label>光影模式</label>
+                        <div class="style-options" id="modeOptions">
+                            <button class="opt active" data-value="day">☀️ 日间</button>
+                            <button class="opt" data-value="night">🌙 夜间</button>
+                        </div>
+                    </div>
+
+                    <div class="style-item" style="grid-column: 1 / -1;">
+                        <label>主题色</label>
+                        <div class="palette-tabs" id="paletteGroupTabs">
+                            <button class="pt-tab active" data-group="monet">莫奈系</button>
+                            <button class="pt-tab" data-group="macaron">马卡龙系</button>
+                        </div>
+                        <div class="palette-grid" id="themeColorOptions">
+                            <div class="palette-group" data-palette-group="monet">
+                                <button class="opt palette-chip active" data-value="monet-water">
+                                    <span class="chip-dots"><i style="background:#8fa8c8"></i><i style="background:#c9d7e6"></i><i style="background:#f0ece2"></i></span>
+                                    <span class="chip-name">睡莲池</span>
+                                </button>
+                                <button class="opt palette-chip" data-value="monet-garden">
+                                    <span class="chip-dots"><i style="background:#d79aa0"></i><i style="background:#f0c9c4"></i><i style="background:#f7ece4"></i></span>
+                                    <span class="chip-name">花园</span>
+                                </button>
+                                <button class="opt palette-chip" data-value="monet-hay">
+                                    <span class="chip-dots"><i style="background:#c8a978"></i><i style="background:#e6d3ac"></i><i style="background:#f7f0e0"></i></span>
+                                    <span class="chip-name">干草垛</span>
+                                </button>
+                                <button class="opt palette-chip" data-value="monet-iris">
+                                    <span class="chip-dots"><i style="background:#a595c4"></i><i style="background:#d4cae6"></i><i style="background:#efeaf6"></i></span>
+                                    <span class="chip-name">鸢尾</span>
+                                </button>
+                                <button class="opt palette-chip" data-value="monet-mist">
+                                    <span class="chip-dots"><i style="background:#8ba99a"></i><i style="background:#c6d8ce"></i><i style="background:#eef3ee"></i></span>
+                                    <span class="chip-name">晨雾</span>
+                                </button>
+                                <button class="opt palette-chip" data-value="monet-dusk">
+                                    <span class="chip-dots"><i style="background:#cf9579"></i><i style="background:#ecc7b4"></i><i style="background:#faeee4"></i></span>
+                                    <span class="chip-name">暮色</span>
+                                </button>
+                            </div>
+                            <div class="palette-group hidden" data-palette-group="macaron">
+                                <button class="opt palette-chip" data-value="macaron-pink">
+                                    <span class="chip-dots"><i style="background:#f7b8c8"></i><i style="background:#fbd9e2"></i><i style="background:#fff1f4"></i></span>
+                                    <span class="chip-name">樱花粉</span>
+                                </button>
+                                <button class="opt palette-chip" data-value="macaron-mint">
+                                    <span class="chip-dots"><i style="background:#a7dcc6"></i><i style="background:#cdeee1"></i><i style="background:#f0faf5"></i></span>
+                                    <span class="chip-name">薄荷绿</span>
+                                </button>
+                                <button class="opt palette-chip" data-value="macaron-cream">
+                                    <span class="chip-dots"><i style="background:#f2d795"></i><i style="background:#f9e8bd"></i><i style="background:#fffaf0"></i></span>
+                                    <span class="chip-name">奶油黄</span>
+                                </button>
+                                <button class="opt palette-chip" data-value="macaron-taro">
+                                    <span class="chip-dots"><i style="background:#cbb9e8"></i><i style="background:#e1d7f2"></i><i style="background:#f6f2fc"></i></span>
+                                    <span class="chip-name">香芋紫</span>
+                                </button>
+                                <button class="opt palette-chip" data-value="macaron-sky">
+                                    <span class="chip-dots"><i style="background:#a9d2e8"></i><i style="background:#cfe6f3"></i><i style="background:#f0f8fc"></i></span>
+                                    <span class="chip-name">海盐蓝</span>
+                                </button>
+                                <button class="opt palette-chip" data-value="macaron-peach">
+                                    <span class="chip-dots"><i style="background:#f8c2ab"></i><i style="background:#fbdccd"></i><i style="background:#fff2ec"></i></span>
+                                    <span class="chip-name">蜜桃橘</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="style-item" style="grid-column: 1 / -1;">
+                        <label>聊天气泡</label>
+                        <div class="bubble-grid" id="bubbleStyleOptions">
+                            <button class="opt bubble-card active" data-value="kr-cream">
+                                <span class="bc-preview bc-cream"><i>在的</i><i>嗯</i></span>
+                                <span class="bc-name">奶油信纸</span>
+                            </button>
+                            <button class="opt bubble-card" data-value="kr-milk">
+                                <span class="bc-preview bc-milk"><i>在的</i><i>嗯</i></span>
+                                <span class="bc-name">牛奶雾</span>
+                            </button>
+                            <button class="opt bubble-card" data-value="kr-oat">
+                                <span class="bc-preview bc-oat"><i>在的</i><i>嗯</i></span>
+                                <span class="bc-name">燕麦拿铁</span>
+                            </button>
+                            <button class="opt bubble-card" data-value="kr-mint">
+                                <span class="bc-preview bc-mint"><i>在的</i><i>嗯</i></span>
+                                <span class="bc-name">薄荷气泡</span>
+                            </button>
+                            <button class="opt bubble-card" data-value="kr-film">
+                                <span class="bc-preview bc-film"><i>在的</i><i>嗯</i></span>
+                                <span class="bc-name">蓝调胶片</span>
+                            </button>
+                            <button class="opt bubble-card" data-value="kr-jelly">
+                                <span class="bc-preview bc-jelly"><i>在的</i><i>嗯</i></span>
+                                <span class="bc-name">果冻玻璃</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="style-item" style="grid-column: 1 / -1;">
+                        <label>气泡透明度</label>
+                        <div class="style-slider">
+                            <input type="range" id="bubbleOpacitySlider" min="10" max="100" value="100">
+                            <span class="slider-value" id="bubbleOpacityValue">100%</span>
+                        </div>
+                    </div>
+
+                    <div class="style-item" style="grid-column: 1 / -1;">
+                        <label>全局字体</label>
+                        <div class="font-options" id="fontOptions" style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px;">
+                            <button class="font-opt active" data-font="default">
+                                <span class="font-preview" style="font-family: system-ui, sans-serif;">示例</span>
+                                <span class="font-name">默认</span>
+                            </button>
+                            <button class="font-opt" data-font="serif">
+                                <span class="font-preview" style="font-family: 'Noto Serif SC', serif;">示例</span>
+                                <span class="font-name">衬线</span>
+                            </button>
+                            <button class="font-opt" data-font="sans">
+                                <span class="font-preview" style="font-family: 'Noto Sans SC', sans-serif;">示例</span>
+                                <span class="font-name">无衬线</span>
+                            </button>
+                            <button class="font-opt" data-font="cursive">
+                                <span class="font-preview" style="font-family: 'ZCOOL KuaiLe', cursive;">示例</span>
+                                <span class="font-name">手写</span>
+                            </button>
+                            <button class="font-opt" data-font="round">
+                                <span class="font-preview" style="font-family: 'ZCOOL XiaoWei', cursive;">示例</span>
+                                <span class="font-name">圆体</span>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <!-- ===== 音乐播放器 ===== -->
+        <div class="music-window" id="musicWindow">
+            <div class="mw-head" id="playerDrag">
+                <span class="mw-grip"><i></i><i></i><i></i></span>
+                <span class="mw-head-title">now playing</span>
+                <div class="mw-head-actions">
+                    <button id="playerMini" class="mw-ico" title="收起到悬浮窗">▾</button>
+                    <button id="playerClose" class="mw-ico" title="关闭">✕</button>
+                </div>
+            </div>
+
+            <div class="mw-body">
+                <div class="cover-frame" id="playerCover" title="点击导入/更换封面">
+                    <img id="playerCoverImg" alt="封面">
+                    <span class="cover-ph" id="playerCoverPh">＋<em>封面</em></span>
+                </div>
+                <div class="mw-meta">
+                    <div class="mw-title" id="playerTitle">未播放</div>
+                    <div class="mw-artist" id="playerArtist">梦角 · 传讯</div>
+                    <button class="mw-add" id="playerImport" title="导入音乐">＋ 添加歌曲</button>
+                </div>
+            </div>
+
+            <div class="mw-timeline">
+                <span class="t" id="playerCurrent">0:00</span>
+                <input type="range" id="playerProgress" min="0" max="1000" value="0">
+                <span class="t" id="playerDuration">0:00</span>
+            </div>
+
+            <div class="mw-controls">
+                <button class="ctrl" id="playerPrev" title="上一首">⏮</button>
+                <button class="ctrl play" id="playerPlay" title="播放">▶</button>
+                <button class="ctrl" id="playerNext" title="下一首">⏭</button>
+            </div>
+
+            <div class="mw-actions">
+                <button class="mw-act" id="playerList">☰ 播放列表</button>
+                <button class="mw-act" id="playerLyricsBtn">词 · 歌词</button>
+            </div>
+
+            <div class="lyrics-zone" id="lyricsBox">
+                <div class="lyrics-inner" id="lyricsInner"></div>
+            </div>
+
+            <div class="playlist-zone">
+                <div class="pl-head"><span>播放列表</span><span class="pl-count" id="plCount"></span></div>
+                <div class="pl-body" id="playlistBody"></div>
+            </div>
+
+            <input type="file" id="playerFileInput" accept="audio/*" multiple hidden>
+            <input type="file" id="playerCoverInput" accept="image/*" hidden>
+        </div>
+
+        <!-- 悬浮小窗 -->
+        <div class="music-mini" id="musicMini">
+            <div class="mini-cover">
+                <img id="miniCoverImg" alt="">
+                <span class="mini-ph" id="miniCoverPh">♪</span>
+            </div>
+            <div class="mini-info">
+                <div class="mini-title" id="miniTitle">未播放</div>
+                <div class="mini-bar"><i id="miniProgress"></i></div>
+            </div>
+            <button class="mini-btn" id="miniPlay" title="播放/暂停">▶</button>
+            <button class="mini-close" id="miniClose" title="关闭">✕</button>
+        </div>
+
+        <!-- 导入音乐 -->
+        <div class="import-popup-overlay" id="importPopup">
+            <div class="import-popup">
+                <div class="import-header">
+                    <h4>导入音乐</h4>
+                    <button class="import-close" id="importPopupClose">✕</button>
+                </div>
+                <div class="import-body">
+                    <button class="import-option" id="importFileOption">
+                        <span class="icon">📁</span>
+                        <span><span class="label">从本地选择</span><br><span class="desc">mp3 / m4a / wav，可多选</span></span>
+                    </button>
+                    <button class="import-option" id="importLinkOption">
+                        <span class="icon">🔗</span>
+                        <span><span class="label">粘贴音频链接</span><br><span class="desc">需要是可以直接播放的直链</span></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 歌词编辑 -->
+        <div class="lrc-overlay" id="lyricsEditor">
+            <div class="lrc-panel">
+                <div class="lrc-head">
+                    <h4>编辑歌词</h4>
+                    <button class="lrc-close" id="lrcClose">✕</button>
+                </div>
+                <div class="lrc-song" id="lrcSongName">歌词</div>
+                <textarea id="lrcText" spellcheck="false" placeholder="[00:12.50]第一句歌词&#10;[00:18.20]第二句歌词"></textarea>
+                <div class="lrc-count" id="lrcCount">未识别到时间轴</div>
+                <div class="lrc-actions">
+                    <button id="lrcSample">填入示例</button>
+                    <button id="lrcImport">导入 LRC 文件</button>
+                    <button id="lrcClear">清空</button>
+                </div>
+                <button class="lrc-save" id="lrcSave">保存并绑定到这首歌</button>
+                <input type="file" id="lrcFileInput" accept=".lrc,.txt" hidden>
+            </div>
+        </div>
+        <!-- =========================================================
+        ===== 朋友圈页面 =====
+        ========================================================= -->
+        <div class="moments-page hidden" id="momentsPage">
+
+            <div class="moments-header" id="momentsHeader">
+                <button class="back-to-desktop" id="momentsBackBtn" title="返回桌面">‹</button>
+                <div class="header-actions-moments">
+                    <button id="momentsPublishBtn" title="发布朋友圈">✏️</button>
+                    <button id="momentsSettingsBtn" title="朋友圈设置">⚙️</button>
+                    <button id="momentsVisitorBtn" title="访客记录">👤</button>
+                </div>
+                <div class="moments-profile">
+                    <div class="profile-info">
+                        <span class="name" id="momentsUserName">我</span>
+                        <span class="motto" id="momentsMotto" contenteditable="false" spellcheck="false">记录生活的点滴</span>
+                    </div>
+                    <div class="profile-avatar" id="momentsProfileAvatar">
+                        <img id="momentsAvatarImg" src="" alt="头像">
+                    </div>
+                </div>
+            </div>
+
+            <div class="moments-feed" id="momentsFeed">
+                <div class="moments-empty" id="momentsEmpty">
+                    <div class="icon">📷</div>
+                    <p>还没有朋友圈<br>发布第一条吧 ✨</p>
+                </div>
+                <div id="momentsList"></div>
+            </div>
+        </div>
+
+        <!-- ===== 访客记录 ===== -->
+        <div class="visitor-page hidden" id="visitorPage">
+            <div class="visitor-header">
+                <button class="back-btn" id="visitorBackBtn">‹</button>
+                <h3>👤 访客记录</h3>
+            </div>
+            <div class="visitor-list" id="visitorList">
+                <div class="visitor-empty" id="visitorEmpty">
+                    <div class="icon">👀</div>
+                    <p>暂无访客记录</p>
+                </div>
+                <div id="visitorItems"></div>
+            </div>
+        </div>
+
+        <!-- ===== 个人主页 ===== -->
+        <div class="profile-page hidden" id="profilePage">
+            <div class="profile-header" id="profileHeader">
+                <button class="back-btn" id="profileBackBtn">‹</button>
+                <div class="profile-info-card">
+                    <div class="p-text">
+                        <span class="p-name" id="profileName">梦角</span>
+                        <span class="p-count" id="profileCount">共 0 条朋友圈</span>
+                    </div>
+                    <div class="p-avatar" id="profileAvatar">
+                        <img id="profileAvatarImg" src="" alt="头像">
+                    </div>
+                </div>
+            </div>
+            <div class="profile-feed" id="profileFeed">
+                <div class="profile-empty" id="profileEmpty">
+                    <div class="icon">📷</div>
+                    <p>还没有发布朋友圈</p>
+                </div>
+                <div id="profileList"></div>
+            </div>
+        </div>
+
+        <!-- ===== 发布弹窗 ===== -->
+        <div class="moments-publish-overlay" id="publishOverlay">
+            <div class="moments-publish-panel">
+                <div class="pub-header">
+                    <h3>✏️ 发布朋友圈</h3>
+                    <button class="pub-close" id="publishClose">✕</button>
+                </div>
+                <div class="pub-options">
+                    <div class="opt-group">
+                        <span>🔒</span>
+                        <select id="pubPrivacy">
+                            <option value="public">公开</option>
+                            <option value="private">私密</option>
+                            <option value="friends">仅好友</option>
+                        </select>
+                    </div>
+                    <div class="opt-group">
+                        <span>@</span>
+                        <input type="text" id="pubAt" placeholder="提及好友（用逗号分隔）" maxlength="50">
+                    </div>
+                </div>
+                <textarea id="publishInput" placeholder="分享你的想法…" maxlength="500"></textarea>
+                <div class="pub-images" id="pubImages">
+                    <div class="add-img-btn">
+                        +<input type="file" accept="image/*" multiple id="pubImageInput">
+                    </div>
+                </div>
+                <div class="pub-actions">
+                    <button class="pub-cancel" id="publishCancel">取消</button>
+                    <button class="pub-submit" id="publishSubmit">发布</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== 转发弹窗 ===== -->
+        <div class="moments-forward-overlay" id="forwardOverlay">
+            <div class="moments-forward-panel">
+                <div class="fw-header">
+                    <h4>🔄 转发朋友圈</h4>
+                    <button class="fw-close" id="forwardClose">✕</button>
+                </div>
+                <div class="fw-original" id="forwardOriginal">
+                    <span class="fw-sender">梦角</span>：原内容…
+                </div>
+                <textarea id="forwardComment" placeholder="说点什么…（可选）" maxlength="200"></textarea>
+                <div class="fw-actions">
+                    <button class="fw-cancel" id="forwardCancel">取消</button>
+                    <button class="fw-submit" id="forwardSubmit">转发</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== 朋友圈设置 ===== -->
+        <div class="moments-settings-overlay" id="momentsSettingsOverlay">
+            <div class="moments-settings-panel">
+                <div class="ms-header">
+                    <h3>📷 朋友圈设置</h3>
+                    <button class="ms-close" id="momentsSettingsClose">✕</button>
+                </div>
+                <div class="ms-group">
+                    <label>朋友圈背景</label>
+                    <div class="ms-row">
+                        <div class="ms-bg-preview" id="momentsBgPreview"></div>
+                        <button class="ms-bg-btn" id="momentsBgBtn">📷 上传</button>
+                        <input type="file" id="momentsBgInput" accept="image/*" style="display:none;">
+                        <button class="ms-bg-clear" id="momentsBgClear">✕ 清除</button>
+                    </div>
+                    <div class="desc">更换朋友圈顶部背景图</div>
+                </div>
+                <div class="ms-group">
+                    <label>我的名言</label>
+                    <div class="ms-row">
+                        <input type="text" id="momentsMottoInput" placeholder="输入你的名言" maxlength="50">
+                    </div>
+                    <div class="desc">显示在朋友圈头像下方</div>
+                </div>
+                <div class="ms-group" style="border-top:1px solid #e8ecf1; padding-top:12px;">
+                    <label>🤖 梦角朋友圈控制</label>
+                    <div class="desc" style="margin-bottom:6px;">控制梦角是否发布朋友圈及频率</div>
+                    <div style="margin-bottom:8px;">
+                        <div style="font-size:13px;color:#6b6b7a;margin-bottom:4px;">梦角发朋友圈</div>
+                        <div class="toggle-row">
+                            <span class="toggle-label" id="sinkMomentsLabel">关闭</span>
+                            <div class="toggle-switch" id="sinkMomentsToggle">
+                                <span class="toggle-knob"></span>
+                            </div>
+                        </div>
+                        <div class="desc">开启后，梦角会不定期发布朋友圈</div>
+                    </div>
+                    <div style="margin-bottom:4px;">
+                        <div style="font-size:13px;color:#6b6b7a;margin-bottom:4px;">发朋友圈间隔（分钟）</div>
+                        <div class="range-row">
+                            <input type="number" id="sinkMomentsInterval" min="3" max="120" value="15">
+                            <span class="range-label">分钟</span>
+                        </div>
+                        <div class="desc">梦角发布朋友圈的平均间隔时间</div>
+                    </div>
+                </div>
+                <div class="ms-group" style="border-top:1px solid #e8ecf1; padding-top:12px;">
+                    <label>🔒 隐私与访客</label>
+                    <div style="margin-bottom:4px;">
+                        <div style="font-size:13px;color:#6b6b7a;margin-bottom:4px;">记录访客</div>
+                        <div class="toggle-row">
+                            <span class="toggle-label" id="visitorRecordLabel">开启</span>
+                            <div class="toggle-switch active" id="visitorRecordToggle">
+                                <span class="toggle-knob"></span>
+                            </div>
+                        </div>
+                        <div class="desc">开启后，访问你朋友圈的人会被记录</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    <style id="bubbleOpacityStyle"></style>
+
+    <!-- 逻辑：data(数据) -> music(播放器) -> mail(信箱) -> app(主逻辑) -->
+    <script defer src="js/data.js"></script>
+    <script defer src="js/music.js"></script>
+    <script defer src="js/mail.js"></script>
+    <script defer src="js/app.js"></script>
+</body>
+</html>

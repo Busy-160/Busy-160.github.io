@@ -1,0 +1,523 @@
+/* =========================================================
+   主题系统
+   1. 日间 / 夜间 基础色
+   2. 莫奈系 6 套 + 马卡龙系 6 套色板（palette-*）
+   3. 六款韩系 INS 风气泡（bubble-kr-*）
+   4. 个性化面板里的色卡与气泡预览
+   改颜色只需要改这里的变量，不用动其它文件
+   ========================================================= */
+
+/* ---------------- 1. 基础模式 ---------------- */
+.theme-day {
+    --app-bg: #fbf9f5;
+    --surface: #ffffff;
+    --surface-2: #f7f3ed;
+    --text-1: #2f2b27;
+    --text-2: #8d867d;
+    --line: rgba(74, 60, 45, 0.08);
+    --shadow: 0 6px 22px rgba(120, 100, 80, 0.08);
+    --header-bg: rgba(255, 253, 249, 0.86);
+    --input-bg: #ffffff;
+}
+.theme-night {
+    --app-bg: #16181c;
+    --surface: #1f2227;
+    --surface-2: #262a30;
+    --text-1: #eae6df;
+    --text-2: #9aa0a8;
+    --line: rgba(255, 255, 255, 0.08);
+    --shadow: 0 6px 22px rgba(0, 0, 0, 0.35);
+    --header-bg: rgba(26, 29, 34, 0.9);
+    --input-bg: #23272d;
+}
+
+/* ---------------- 2. 色板 ---------------- */
+/* 莫奈系 */
+.palette-monet-water {
+    --accent: #8fa8c8; --accent-deep: #6c85a6; --accent-soft: #dde7f2;
+    --accent-line: #c3d4e5; --tint: #f3f2ec; --tint-2: #e6ecf2; --glow: rgba(143, 168, 200, 0.22);
+}
+.palette-monet-garden {
+    --accent: #d1999f; --accent-deep: #b3777f; --accent-soft: #f6dfe0;
+    --accent-line: #eacacb; --tint: #fbf2ee; --tint-2: #f6e6e2; --glow: rgba(209, 153, 159, 0.2);
+}
+.palette-monet-hay {
+    --accent: #c6a878; --accent-deep: #a5875a; --accent-soft: #f1e5cd;
+    --accent-line: #e4d3b3; --tint: #faf5e9; --tint-2: #f3ead8; --glow: rgba(198, 168, 120, 0.2);
+}
+.palette-monet-iris {
+    --accent: #a496c6; --accent-deep: #8477a8; --accent-soft: #e6e0f4;
+    --accent-line: #d5cbe9; --tint: #f6f3fa; --tint-2: #ece6f6; --glow: rgba(164, 150, 198, 0.2);
+}
+.palette-monet-mist {
+    --accent: #8aab9b; --accent-deep: #6b8c7c; --accent-soft: #dcebe2;
+    --accent-line: #c4dccf; --tint: #f2f6f2; --tint-2: #e5efe8; --glow: rgba(138, 171, 155, 0.2);
+}
+.palette-monet-dusk {
+    --accent: #cf9579; --accent-deep: #b0765c; --accent-soft: #f6e1d5;
+    --accent-line: #e8cbbb; --tint: #fbf4ee; --tint-2: #f7e8de; --glow: rgba(207, 149, 121, 0.2);
+}
+
+/* 马卡龙系 */
+.palette-macaron-pink {
+    --accent: #f4afc2; --accent-deep: #dc8ea4; --accent-soft: #fce4ea;
+    --accent-line: #f7cfd9; --tint: #fdf4f6; --tint-2: #fbe9ee; --glow: rgba(244, 175, 194, 0.25);
+}
+.palette-macaron-mint {
+    --accent: #9fd8c2; --accent-deep: #7cbba3; --accent-soft: #e0f6ed;
+    --accent-line: #c8ecdf; --tint: #f2fbf7; --tint-2: #e6f7f0; --glow: rgba(159, 216, 194, 0.25);
+}
+.palette-macaron-cream {
+    --accent: #efd08f; --accent-deep: #d3b169; --accent-soft: #fbf0d4;
+    --accent-line: #f3e2b8; --tint: #fffbf1; --tint-2: #fbf3df; --glow: rgba(239, 208, 143, 0.25);
+}
+.palette-macaron-taro {
+    --accent: #c7b4e6; --accent-deep: #a48fc9; --accent-soft: #ece4f9;
+    --accent-line: #dccff0; --tint: #f9f6fd; --tint-2: #f0eafa; --glow: rgba(199, 180, 230, 0.25);
+}
+.palette-macaron-sky {
+    --accent: #a3cfe7; --accent-deep: #7db0cc; --accent-soft: #e2f2fa;
+    --accent-line: #cbe6f3; --tint: #f3fafd; --tint-2: #e6f4fa; --glow: rgba(163, 207, 231, 0.25);
+}
+.palette-macaron-peach {
+    --accent: #f7bc9f; --accent-deep: #dd977a; --accent-soft: #fde8dd;
+    --accent-line: #fad5c4; --tint: #fef6f1; --tint-2: #fceade; --glow: rgba(247, 188, 159, 0.25);
+}
+
+/* 没选色板时的兜底 */
+:root {
+    --accent: #8fa8c8; --accent-deep: #6c85a6; --accent-soft: #dde7f2;
+    --accent-line: #c3d4e5; --tint: #f3f2ec; --tint-2: #e6ecf2; --glow: rgba(143, 168, 200, 0.22);
+    --app-bg: #fbf9f5; --surface: #ffffff; --surface-2: #f7f3ed;
+    --text-1: #2f2b27; --text-2: #8d867d; --line: rgba(74, 60, 45, 0.08);
+    --shadow: 0 6px 22px rgba(120, 100, 80, 0.08);
+    --header-bg: rgba(255, 253, 249, 0.86); --input-bg: #ffffff;
+}
+
+/* ---------------- 3. 全局着色 ---------------- */
+body {
+    background: var(--app-bg);
+    color: var(--text-1);
+    transition: background 0.4s ease, color 0.4s ease;
+}
+.app-container {
+    background: linear-gradient(165deg, var(--tint) 0%, var(--app-bg) 42%, var(--tint-2) 100%);
+}
+.loading-screen {
+    background: linear-gradient(150deg, var(--tint) 0%, var(--tint-2) 100%);
+}
+.loading-screen .loader-icon {
+    border-color: rgba(143, 168, 200, 0.18);
+    border-top-color: var(--accent);
+    border-right-color: var(--accent-deep);
+}
+.loading-screen .loader-icon::after { color: var(--accent-deep); }
+.loading-screen .loader-text { color: var(--accent-deep); }
+.loading-screen .progress-wrap { background: rgba(143, 168, 200, 0.18); }
+.loading-screen .progress-bar { background: linear-gradient(90deg, var(--accent), var(--accent-deep)); }
+.loading-screen .progress-label { color: var(--accent-deep); }
+
+/* 聊天头部与输入区 */
+.chat-header {
+    background: var(--header-bg);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+}
+.chat-header .header-name { color: var(--text-1); }
+.chat-header .header-status .status-line .value { color: var(--text-2); }
+.chat-header .header-avatar { border-color: var(--accent-soft); }
+.chat-input-area {
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+}
+.chat-input-area textarea { color: var(--text-1); }
+.chat-input-area textarea::placeholder { color: var(--text-2); }
+.send-btn { background: var(--accent) !important; }
+
+/* 侧边栏 / 设置 */
+.desktop-nav .nav-item .badge { background: var(--accent-deep); }
+.settings-panel { background: var(--surface); color: var(--text-1); }
+.settings-header { border-bottom-color: var(--line); }
+.settings-group .settings-input:focus { border-color: var(--accent); }
+.settings-group .toggle-switch.active { background: var(--accent); }
+.settings-data .data-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.wordcard-entry { background: rgba(143, 168, 200, 0.1); }
+
+/* 弹窗与标签 */
+.tab-btn.active { color: var(--text-1); border-bottom-color: var(--accent); }
+.calendar-modal .cal-days .cal-day.today { background: var(--accent); }
+.cal-event-tabs .tab-btn.active { background: rgba(143, 168, 200, 0.15); color: var(--accent-deep); }
+.modal-panel { background: var(--surface); }
+.modal-header h3 { color: var(--text-1); }
+.style-options .opt.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+}
+.font-opt.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.style-slider input[type="range"] { accent-color: var(--accent); }
+.opt:focus-visible, .bubble-card:focus-visible, .palette-chip:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* ---------------- 4. 六款气泡 ---------------- */
+/* 默认（未选时也好看） */
+.message-wrapper.other .message-bubble {
+    background: var(--surface);
+    color: var(--text-1);
+}
+
+/* ① 奶油信纸 */
+.bubble-kr-cream .message-wrapper.other .message-bubble {
+    background: #fffdf7;
+    color: #3c362f;
+    border: 1px solid #efe6d6;
+    border-radius: 18px 18px 18px 6px;
+    box-shadow: 0 2px 8px rgba(168, 146, 116, 0.1);
+}
+.bubble-kr-cream .message-wrapper.self .message-bubble {
+    background: var(--accent-soft);
+    color: #3c362f;
+    border: 1px solid var(--accent-line);
+    border-radius: 18px 18px 6px 18px;
+    box-shadow: 0 2px 8px rgba(168, 146, 116, 0.1);
+}
+
+/* ② 牛奶雾 */
+.bubble-kr-milk .message-wrapper.other .message-bubble {
+    background: linear-gradient(160deg, #ffffff 0%, #fdf1f3 100%);
+    color: #3f3738;
+    border: none;
+    border-radius: 22px 22px 22px 8px;
+    box-shadow: 0 4px 14px rgba(226, 186, 194, 0.22);
+}
+.bubble-kr-milk .message-wrapper.self .message-bubble {
+    background: linear-gradient(160deg, var(--accent) 0%, rgba(255, 255, 255, 0.75) 160%);
+    color: #ffffff;
+    border: none;
+    border-radius: 22px 22px 8px 22px;
+    box-shadow: 0 4px 14px var(--glow);
+}
+
+/* ③ 燕麦拿铁 */
+.bubble-kr-oat .message-wrapper.other .message-bubble {
+    background: #f5eee3;
+    color: #453c31;
+    border: 1px dashed #d9c9b2;
+    border-radius: 14px 14px 14px 4px;
+    box-shadow: none;
+}
+.bubble-kr-oat .message-wrapper.self .message-bubble {
+    background: #e2d3bd;
+    color: #43392c;
+    border: 1px solid #d3c1a6;
+    border-radius: 14px 14px 4px 14px;
+    box-shadow: none;
+}
+
+/* ④ 薄荷气泡 */
+.bubble-kr-mint .message-wrapper.other .message-bubble {
+    background: #eefaf4;
+    color: #2f4740;
+    border: 1px solid #d3eee2;
+    border-radius: 20px 20px 20px 10px;
+    box-shadow: 0 2px 10px rgba(120, 190, 165, 0.12);
+}
+.bubble-kr-mint .message-wrapper.self .message-bubble {
+    background: #cdeade;
+    color: #294038;
+    border: 1px solid #bce0d1;
+    border-radius: 20px 20px 10px 20px;
+    box-shadow: 0 2px 10px rgba(120, 190, 165, 0.12);
+}
+
+/* ⑤ 蓝调胶片 */
+.bubble-kr-film .message-wrapper.other .message-bubble {
+    background: #eef3fb;
+    color: #2f3a4a;
+    border: 1px solid #dbe5f4;
+    border-radius: 12px 12px 12px 3px;
+    box-shadow: 0 2px 0 rgba(160, 180, 210, 0.25);
+}
+.bubble-kr-film .message-wrapper.self .message-bubble {
+    background: #cfdcee;
+    color: #26303f;
+    border: 1px solid #b9cde4;
+    border-radius: 12px 12px 3px 12px;
+    box-shadow: 0 2px 0 rgba(160, 180, 210, 0.25);
+}
+
+/* ⑥ 果冻玻璃 */
+.bubble-kr-jelly .message-wrapper.other .message-bubble {
+    background: rgba(255, 255, 255, 0.6);
+    color: #33302c;
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: 20px 20px 20px 8px;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 6px 18px rgba(120, 120, 140, 0.12);
+}
+.bubble-kr-jelly .message-wrapper.self .message-bubble {
+    background: rgba(160, 180, 210, 0.62);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: 20px 20px 8px 20px;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 6px 18px var(--glow);
+}
+
+/* 夜间模式下的气泡微调 */
+.theme-night .bubble-kr-cream .message-wrapper.other .message-bubble { background: #2a2724; border-color: #3a352f; color: #ece7df; }
+.theme-night .bubble-kr-milk .message-wrapper.other .message-bubble { background: linear-gradient(160deg, #2a2b30 0%, #322a2d 100%); color: #ece7e8; }
+.theme-night .bubble-kr-oat .message-wrapper.other .message-bubble { background: #2e2a24; border-color: #453e35; color: #efe7da; }
+.theme-night .bubble-kr-mint .message-wrapper.other .message-bubble { background: #22302b; border-color: #2f443c; color: #e2efe9; }
+.theme-night .bubble-kr-film .message-wrapper.other .message-bubble { background: #232a35; border-color: #2f3947; color: #e6ecf5; }
+.theme-night .bubble-kr-jelly .message-wrapper.other .message-bubble { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.18); color: #f0ece6; }
+
+/* ---------------- 5. 个性化面板 ---------------- */
+.palette-tabs {
+    display: flex;
+    gap: 6px;
+    background: var(--surface-2);
+    padding: 4px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+}
+.palette-tabs .pt-tab {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 7px 0;
+    border-radius: 9px;
+    font-size: 13px;
+    color: var(--text-2);
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.palette-tabs .pt-tab.active {
+    background: var(--surface);
+    color: var(--accent-deep);
+    font-weight: 600;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+.palette-grid { display: block; }
+.palette-group { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+.palette-group.hidden { display: none !important; }
+.palette-chip.opt {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    padding: 9px 4px 7px;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.palette-chip .chip-dots { display: flex; }
+.palette-chip .chip-dots i {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    margin-left: -4px;
+    border: 1.5px solid #fff;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+.palette-chip .chip-dots i:first-child { margin-left: 0; }
+.palette-chip .chip-name { font-size: 11px; color: var(--text-2); }
+.palette-chip.active {
+    border-color: var(--accent) !important;
+    background: var(--surface) !important;
+    box-shadow: 0 0 0 2px rgba(143, 168, 200, 0.22);
+}
+.palette-chip.active .chip-name { color: var(--accent-deep); font-weight: 600; }
+
+.bubble-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.bubble-card.opt {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px 8px;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    align-items: stretch;
+}
+.bubble-card .bc-preview { display: flex; flex-direction: column; gap: 4px; }
+.bubble-card .bc-preview i {
+    font-style: normal;
+    font-size: 11px;
+    line-height: 1.4;
+    padding: 3px 8px;
+    max-width: 78%;
+    word-break: break-all;
+}
+.bubble-card .bc-preview i:first-child { align-self: flex-start; }
+.bubble-card .bc-preview i:last-child { align-self: flex-end; }
+.bubble-card .bc-name { font-size: 11px; color: var(--text-2); text-align: center; }
+.bubble-card.active {
+    border-color: var(--accent) !important;
+    box-shadow: 0 0 0 2px rgba(143, 168, 200, 0.22);
+}
+.bubble-card.active .bc-name { color: var(--accent-deep); font-weight: 600; }
+
+/* 气泡预览配色（跟真实气泡一致） */
+.bc-cream i { background: #fffdf7; border: 1px solid #efe6d6; border-radius: 9px; color: #3c362f; }
+.bc-cream i:last-child { background: #dde7f2; border-color: #c3d4e5; }
+.bc-milk i { background: linear-gradient(160deg, #fff, #fdf1f3); border-radius: 10px; color: #3f3738; }
+.bc-milk i:last-child { background: linear-gradient(160deg, #e9b7c4, #f3cfd7); color: #fff; }
+.bc-oat i { background: #f5eee3; border: 1px dashed #d9c9b2; border-radius: 7px; color: #453c31; }
+.bc-oat i:last-child { background: #e2d3bd; border-style: solid; color: #43392c; }
+.bc-mint i { background: #eefaf4; border: 1px solid #d3eee2; border-radius: 10px; color: #2f4740; }
+.bc-mint i:last-child { background: #cdeade; border-color: #bce0d1; color: #294038; }
+.bc-film i { background: #eef3fb; border: 1px solid #dbe5f4; border-radius: 6px; color: #2f3a4a; }
+.bc-film i:last-child { background: #bcd0e8; border-color: #a9c1de; color: #26303f; }
+.bc-jelly i { background: rgba(220, 225, 235, 0.55); border: 1px solid rgba(255, 255, 255, 0.9); border-radius: 10px; color: #33302c; }
+.bc-jelly i:last-child { background: rgba(160, 180, 210, 0.6); color: #fff; }
+
+/* 夜间面板文字 */
+.theme-night .palette-chip .chip-dots i { border-color: #2a2d33; }
+.theme-night .palette-tabs { background: #23272d; }
+.theme-night .palette-tabs .pt-tab.active { background: #2b3037; }
+.theme-night .style-options .opt { color: var(--text-2); border-color: var(--line); background: var(--surface); }
+.theme-night .style-item label { color: var(--text-2); }
+/* ---------------- 6. 页面背景（莫奈光感） ---------------- */
+/* 聊天页背景：用色板做柔光晕，换色板立刻看得出来 */
+.chat-messages {
+    background-color: var(--tint);
+    background-image:
+        radial-gradient(58% 42% at 12% 6%, var(--accent-soft) 0%, rgba(255, 255, 255, 0) 62%),
+        radial-gradient(52% 40% at 92% 18%, var(--tint-2) 0%, rgba(255, 255, 255, 0) 66%),
+        radial-gradient(70% 55% at 78% 96%, var(--accent-soft) 0%, rgba(255, 255, 255, 0) 70%),
+        linear-gradient(168deg, var(--tint) 0%, var(--app-bg) 55%, var(--tint-2) 100%);
+    background-size: cover;
+}
+.chat-messages::before {
+    background: rgba(255, 255, 255, 0.18);
+}
+.chat-page { background: var(--surface); }
+
+.theme-night .chat-messages {
+    background-color: #16181c;
+    background-image:
+        radial-gradient(58% 42% at 12% 6%, rgba(255, 255, 255, 0.06) 0%, transparent 62%),
+        radial-gradient(60% 50% at 82% 94%, rgba(255, 255, 255, 0.04) 0%, transparent 70%),
+        linear-gradient(168deg, #191c21 0%, #14171b 60%, #1b1e23 100%);
+}
+.theme-night .chat-messages::before { background: rgba(0, 0, 0, 0.28); }
+.theme-night .chat-page { background: #1a1d22; }
+.theme-night .chat-input-area { background: #1f2227; }
+.theme-night .chat-input-area textarea { background: #23272d; color: #eae6df; }
+
+/* 日期分隔 / 系统提示 */
+.chat-messages .date-divider span {
+    background: rgba(255, 255, 255, 0.72);
+    color: var(--text-2);
+    border: 1px solid var(--line);
+}
+.theme-night .chat-messages .date-divider span { background: rgba(255, 255, 255, 0.06); }
+
+/* 声波 / 正在输入等弱化元素统一取色板 */
+.chat-header .header-status .status-line .value { color: var(--text-2); }
+.chat-header .header-music-btn { color: var(--accent-deep); }
+
+/* ---------------- 7. 弹层（个性化妆台 / 通用弹窗） ---------------- */
+#styleModal .modal-panel,
+.style-modal .modal-panel {
+    background: var(--surface);
+    border-top-color: var(--line);
+    box-shadow: 0 -10px 40px rgba(80, 65, 50, 0.12);
+}
+#styleModal .modal-panel .modal-header h3,
+.style-modal .modal-panel .modal-header h3 {
+    color: var(--text-1);
+    letter-spacing: 1px;
+}
+#styleModal .modal-panel .modal-header,
+.style-modal .modal-panel .modal-header {
+    border-bottom-color: var(--line);
+}
+#styleModal .modal-panel .close-modal,
+.style-modal .modal-panel .close-modal { color: var(--text-2); }
+#styleModal .style-grid .style-item label { color: var(--text-2); }
+#styleModal .style-grid .style-item .style-options .opt {
+    border-color: var(--line);
+    background: var(--surface-2);
+    color: var(--text-2);
+}
+#styleModal .style-grid .style-item .style-options .opt:hover {
+    border-color: var(--accent-line);
+    color: var(--accent-deep);
+}
+#styleModal .style-grid .style-item .style-options .opt.active {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 0 4px 12px var(--glow);
+}
+.theme-night .modal-panel { background: #1f2227; }
+.theme-night #styleModal .modal-panel { background: #1f2227; }
+.theme-night .modal-panel .modal-header h3 { color: var(--text-1); }
+.theme-night .modal-panel .modal-header { border-bottom-color: var(--line); }
+.theme-night #styleModal .style-grid .style-item label { color: var(--text-2); }
+.theme-night #styleModal .palette-chip.opt,
+.theme-night #styleModal .bubble-card.opt { background: #262a30; border-color: rgba(255,255,255,0.08); }
+.theme-night #styleModal .palette-tabs { background: #23272d; }
+
+/* ---------------- 8. 夜间：设置面板 ---------------- */
+.theme-night .settings-panel {
+    background: #1f2227;
+    box-shadow: -6px 0 34px rgba(0, 0, 0, 0.5);
+}
+.theme-night .settings-panel .settings-header { border-bottom-color: rgba(255, 255, 255, 0.08); }
+.theme-night .settings-panel .settings-header h3 { color: #eae6df; }
+.theme-night .settings-panel .settings-close { background: #2b3037; color: #cfd6de; }
+.theme-night .settings-panel .settings-close:hover { background: #343a42; }
+.theme-night .settings-panel .settings-group label { color: #a9b0b9; }
+.theme-night .settings-panel .settings-group .desc { color: #8b939c; }
+.theme-night .settings-panel .range-label,
+.theme-night .settings-panel .bg-clear { color: #9aa3ad; }
+.theme-night .settings-panel .toggle-row .toggle-label { color: #e3ded6; }
+.theme-night .settings-panel .settings-input,
+.theme-night .settings-panel .range-row input[type="number"],
+.theme-night .settings-panel .sound-select-row select {
+    background: #262a30;
+    color: #eae6df;
+    border-color: rgba(255, 255, 255, 0.1);
+}
+.theme-night .settings-panel .settings-bg-upload .bg-btn,
+.theme-night .settings-panel .sound-select-row .preview-btn {
+    background: #2b3037;
+    color: #dfe5ec;
+    border-color: rgba(255, 255, 255, 0.1);
+}
+.theme-night .settings-panel .settings-bg-upload .bg-preview {
+    background-color: #23272d;
+    border-color: rgba(255, 255, 255, 0.1);
+}
+.theme-night .settings-panel .avatar-upload { border-color: rgba(255, 255, 255, 0.12); }
+.theme-night .settings-panel .toggle-switch { background: #3a4048; }
+.theme-night .settings-panel .toggle-switch.active { background: var(--accent); }
+.theme-night .settings-panel .settings-data .data-btn {
+    color: #b6bcc4;
+    border-color: rgba(255, 255, 255, 0.12);
+}
+.theme-night .settings-panel .wordcard-entry {
+    background: rgba(255, 255, 255, 0.04);
+    border-color: rgba(255, 255, 255, 0.08);
+}
+.theme-night .settings-panel .wordcard-entry .entry-left .info .title { color: #ece7df; }
+.theme-night .settings-panel .wordcard-entry .entry-left .info .sub,
+.theme-night .settings-panel .wordcard-entry .entry-arrow { color: #9aa3ad; }
+.theme-night .settings-panel .settings-danger { border-top-color: rgba(255, 255, 255, 0.08); }
+/* 覆盖 HTML 里的内联浅色文字与分隔线 */
+.theme-night .settings-panel *[style*="color:#6b6b7a"] { color: #9aa3ad !important; }
+.theme-night .settings-panel *[style*="color:#1a1a2e"] { color: #eae6df !important; }
+.theme-night .settings-panel *[style*="border-top:1px solid #e8ecf1"] { border-top-color: rgba(255, 255, 255, 0.08) !important; }

@@ -1,0 +1,30 @@
+私密传讯 · 拆分版
+==============================
+
+目录结构
+  index.html      页面骨架（只放 HTML）
+  css/
+    base.css      基础重置、加载页、主容器
+    desktop.css   桌面页
+    chat.css      聊天页
+    panels.css    设置 / 字卡 / 日历 等面板
+    theme.css     主题系统：日间夜间、12 套色板、6 款气泡
+    music.css     音乐播放器、悬浮小窗、歌词编辑
+    moments.css   朋友圈
+    mail.css      信箱（独立信封主题）
+  js/
+    data.js       默认数据（字卡、心情、字体等常量）
+    music.js      音乐播放器模块  -> window.SinkPlayer
+    mail.js       信箱模块        -> window.SinkMail
+    app.js        其余全部逻辑
+
+改颜色只需要动 css/theme.css 里的变量；
+加气泡在 theme.css 里加一组 .bubble-xx 规则，再到 js/app.js 的 BUBBLE_PRESETS 里加名字即可。
+
+怎么打开
+  1) 直接双击 index.html 也能看，但浏览器的本地文件限制可能影响音频；
+  2) 更稳妥：把整个文件夹放到手机/电脑的服务器里，或者用任意静态服务器打开。
+     电脑上可在该目录执行：python3 -m http.server 8000
+     然后访问 http://localhost:8000
+
+数据都存在浏览器本地（localStorage + IndexedDB），换设备/清缓存会丢，重要内容记得在设置里导出备份。

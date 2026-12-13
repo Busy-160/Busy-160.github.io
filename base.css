@@ -1,0 +1,155 @@
+/* ===== 基础 ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    font-family: var(--sink-font, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif);
+    background: #f0f2f5;
+    color: #1a1a2e;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    user-select: none;
+    -webkit-user-select: none;
+    overflow: hidden;
+    background-color: #e8f4fd;
+}
+::-webkit-scrollbar {
+    width: 4px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.15);
+    border-radius: 4px;
+}
+.hidden {
+    display: none !important;
+}
+
+/* ===== 加载 ===== */
+.loading-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: linear-gradient(145deg, #e8f4fd 0%, #d4e9fa 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+    padding: 20px;
+    gap: 16px;
+}
+.loading-screen.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+.loading-screen .loader-icon {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    border: 4px solid rgba(70, 130, 200, 0.15);
+    border-top: 4px solid #4a8ecf;
+    border-right: 4px solid #7ab0e0;
+    animation: spin-ring 1.2s cubic-bezier(0.6, 0, 0.4, 1) infinite;
+    box-shadow: 0 0 30px rgba(70, 130, 200, 0.08);
+    position: relative;
+}
+.loading-screen .loader-icon::after {
+    content: '✦';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 24px;
+    color: #4a8ecf;
+    opacity: 0.6;
+}
+@keyframes spin-ring {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+.loading-screen .loader-text {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    font-size: 16px;
+    color: #3a7bb5;
+    letter-spacing: 2px;
+    font-weight: 300;
+    opacity: 0.8;
+    font-style: italic;
+}
+.loading-screen .loader-sub {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    font-size: 14px;
+    color: #4a8ecf;
+    opacity: 0.6;
+    letter-spacing: 1px;
+    font-style: italic;
+    font-weight: 400;
+}
+.loading-screen .progress-wrap {
+    width: 200px;
+    max-width: 70%;
+    height: 4px;
+    background: rgba(70, 130, 200, 0.15);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-top: 8px;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+.loading-screen .progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #4a8ecf, #7ab0e0);
+    border-radius: 4px;
+    transition: width 0.3s ease;
+}
+.loading-screen .progress-label {
+    font-size: 12px;
+    color: #4a8ecf;
+    opacity: 0.6;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+}
+
+/* ===== 主容器 ===== */
+.app-container {
+    width: 100%;
+    max-width: 480px;
+    height: 100vh;
+    max-height: 860px;
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.10);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+    transition: all 0.3s ease;
+    opacity: 0;
+}
+.app-container.loaded {
+    opacity: 1;
+    transition: opacity 0.6s ease;
+}
+@media (max-width: 520px) {
+    .app-container {
+        max-width: 100%;
+        max-height: 100vh;
+        border-radius: 0;
+        height: 100vh;
+    }
+}
+
+/* 防止页面切换时浏览器滚动锚定把容器横向带偏 */
+.app-container {
+    overflow-anchor: none;
+    overscroll-behavior: contain;
+}
